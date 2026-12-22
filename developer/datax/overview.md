@@ -65,5 +65,5 @@ DataX 可以作为调度任务中的一个命令执行。Airflow 使用 `BashOpe
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
 - Airflow 任务编排见[Airflow概述](/uhadoop/developer/airflow/overview)，DolphinScheduler 工作流见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
-- HDFS 文件和命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- HDFS 文件和命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

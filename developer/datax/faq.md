@@ -19,7 +19,7 @@ DataX 日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/` 目�
 
 作业配置和参数说明见[DataX 基础使用](/uhadoop/developer/datax/basic)和[DataX 高阶使用](/uhadoop/developer/datax/advanced)。调度任务失败时，先查看调度任务日志中的 DataX 汇总和错误信息，再检查 DataX 日志目录和 HDFS 目标目录。Airflow 日志见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)，DolphinScheduler 排查见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 
-HDFS 目录和权限问题见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 作业见[YARN概述](/uhadoop/developer/yarn/overview)。
+HDFS 目录和权限问题见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 作业见[YARN概述](/uhadoop/developer/yarn/overview)。
 
 ## 相关页面
 
@@ -28,5 +28,5 @@ HDFS 目录和权限问题见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 
 - HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 - Airflow 服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)，DolphinScheduler 排查见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
-- HDFS 命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

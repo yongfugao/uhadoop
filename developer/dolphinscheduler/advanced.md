@@ -81,7 +81,7 @@ Master Server 和 Worker 在 ZooKeeper 中注册。注册路径如下。
 
 使用 ZooKeeper 客户端查看上述路径下的节点。Worker 列表为空或缺少 Core 节点时，检查 Core 节点上的 Worker 服务状态、Worker 日志和 ZooKeeper 连通性。
 
-资源中心上传的文件存储在 HDFS 的 `/dolphinscheduler` 目录。检查资源文件或空间占用时，执行 `hadoop fs -ls /dolphinscheduler`，更多命令见[HDFS基础](/uhadoop/developer/hdfs/basic)。
+资源中心上传的文件存储在 HDFS 的 `/dolphinscheduler` 目录。检查资源文件或空间占用时，执行 `hadoop fs -ls /dolphinscheduler`，更多命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)。
 
 ## 备份元数据
 
@@ -94,5 +94,5 @@ DolphinScheduler 的元数据保存在 master1 的 MySQL 数据库 `dolphinsched
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 - DataX 作业配置见[DataX 基础使用](/uhadoop/developer/datax/basic)和[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
-- Spark 作业见[Spark 基础使用](/uhadoop/developer/spark/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 操作见[HDFS基础](/uhadoop/developer/hdfs/basic)。
+- Spark 作业见[Spark 基础使用](/uhadoop/developer/spark/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 操作见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)。
 - 控制台服务管理见[服务管理](/uhadoop/guide/service/index)。

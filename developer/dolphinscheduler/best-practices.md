@@ -35,5 +35,5 @@
 - Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 - DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，Airflow 编排见[Airflow概述](/uhadoop/developer/airflow/overview)。
-- HDFS 命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 控制台服务管理见[服务管理](/uhadoop/guide/service/index)。

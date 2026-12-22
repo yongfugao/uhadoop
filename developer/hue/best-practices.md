@@ -28,6 +28,6 @@ Hive 编辑器依赖 master2 上的 HiveServer2。执行 SQL 前在编辑器中�
 - 登录、文件浏览、Hive SQL、Spark Notebook 和用户管理见[Hue 基础使用](/uhadoop/developer/hue/basic)。
 - Oozie 工作流、Livy 集成和服务运维见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。
-- Hive SQL 见[Hive 基础使用](/uhadoop/developer/hive/basic)，Spark 开发见[Spark 开发](/uhadoop/developer/spark/develop)。
+- Hive SQL 见[Hive 基础使用](/uhadoop/developer/hive/basic)，Spark 开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 - HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 控制台服务管理见[服务管理](/uhadoop/guide/service/index)，WebUI 访问见[服务WebUI接入指南](/uhadoop/developer/webui)。

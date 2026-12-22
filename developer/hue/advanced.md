@@ -19,7 +19,7 @@ Hue 的工作流功能依赖 Oozie。使用前在集群[服务管理](/uhadoop/g
 
 Spark Notebook 通过 master1 上的 Livy 服务提交作业，Livy 端口为 8998，服务脚本为 `livyserver`。使用前确认集群已安装 Spark，且 Livy 服务正常运行。
 
-页面提示 `The app won't work without a running Livy Spark Server` 时，按[Hue 常见问题](/uhadoop/developer/hue/faq)检查 Livy 服务。master 节点残留多个 LivyServer 进程时，按[Hue 常见问题](/uhadoop/developer/hue/faq)中的脚本清理。Spark 组件说明见[Spark概述](/uhadoop/developer/spark/overview)，交互式开发见[Spark 开发](/uhadoop/developer/spark/develop)。
+页面提示 `The app won't work without a running Livy Spark Server` 时，按[Hue 常见问题](/uhadoop/developer/hue/faq)检查 Livy 服务。master 节点残留多个 LivyServer 进程时，按[Hue 常见问题](/uhadoop/developer/hue/faq)中的脚本清理。Spark 组件说明见[Spark概述](/uhadoop/developer/spark/overview)，交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 
 ## 服务重启、配置与日志
 
@@ -38,5 +38,5 @@ Hue 配置文件为 `/home/hadoop/hue/desktop/conf/hue.ini`，日志目录为 `/
 - 日常使用建议见[Hue 最佳实践](/uhadoop/developer/hue/best-practices)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。
 - Oozie 命令行配置见[Oozie 开发指南](/uhadoop/developer/ooziedev)。
-- Spark 交互式开发见[Spark 开发](/uhadoop/developer/spark/develop)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- Spark 交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 控制台服务管理见[服务管理](/uhadoop/guide/service/index)，WebUI 访问见[服务WebUI接入指南](/uhadoop/developer/webui)。

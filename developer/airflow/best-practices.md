@@ -30,5 +30,5 @@
 - 服务管理、日志和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。
 - DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
-- YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 操作见[HDFS基础](/uhadoop/developer/hdfs/basic)。
+- YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 操作见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)。
 - 控制台服务管理见[服务管理](/uhadoop/guide/service/index)。

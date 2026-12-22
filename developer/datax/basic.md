@@ -68,5 +68,5 @@ DataX 日志写入安装目录下的 `log/<YYYY-MM-DD>/`，当前路径为 `/hom
 - HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
-- HDFS 文件操作见[HDFS基础](/uhadoop/developer/hdfs/basic)，Hive 服务说明见[Hive概述](/uhadoop/developer/hive/overview)。
+- HDFS 文件操作见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，Hive 服务说明见[Hive概述](/uhadoop/developer/hive/overview)。
 - 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

@@ -12,14 +12,14 @@ Task 节点必须保持统一配置。需要调整 Task 节点配置时，只能
 
 YARN 内置资源规整化算法，规定了最小可申请资源量、最大可申请资源量和规整化因子。申请量小于最小可申请资源量时，YARN 按最小可申请量分配。申请量大于最大可申请资源量时，申请失败并抛出异常。申请量在两者之间时，YARN 按规整化因子向上规整，公式为 `ceil(a / b) * b`。`a` 是应用程序申请的资源，`b` 是规整化因子。
 
-`yarn-site.xml` 中的相关参数和默认值如下。
+`yarn-site.xml` 中的相关参数如下，实际值以集群配置为准。
 
-| 参数 | 说明 | 默认值 |
-| --- | --- | --- |
-| `yarn.scheduler.minimum-allocation-mb` | 最小可申请内存量 | 1024 |
-| `yarn.scheduler.minimum-allocation-vcores` | 最小可申请 CPU 数 | 1 |
-| `yarn.scheduler.maximum-allocation-mb` | 最大可申请内存量 | 8096 |
-| `yarn.scheduler.maximum-allocation-vcores` | 最大可申请 CPU 数 | 4 |
+| 参数 | 说明 |
+| --- | --- |
+| `yarn.scheduler.minimum-allocation-mb` | 最小可申请内存量 |
+| `yarn.scheduler.minimum-allocation-vcores` | 最小可申请 CPU 数 |
+| `yarn.scheduler.maximum-allocation-mb` | 最大可申请内存量 |
+| `yarn.scheduler.maximum-allocation-vcores` | 最大可申请 CPU 数 |
 
 FIFO 和 Capacity Scheduler 的规整化因子等于最小可申请资源量，不能单独配置。Fair Scheduler 的规整化因子由 `yarn.scheduler.increment-allocation-mb` 和 `yarn.scheduler.increment-allocation-vcores` 设置，默认值分别为 1024 和 1。
 

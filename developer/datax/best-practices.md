@@ -100,4 +100,4 @@ DataX 自身日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
 - Airflow 配置见[Airflow概述](/uhadoop/developer/airflow/overview)，DAG 部署见[Airflow 基础使用](/uhadoop/developer/airflow/basic)，服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - DolphinScheduler 配置见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)，工作流创建见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)，服务重启见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
-- HDFS 命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。
+- HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

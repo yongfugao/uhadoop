@@ -16,7 +16,7 @@ service hive-server2 restart
 
 ## 忘记 Hue 密码
 
-Hue 首次登录时会强制设置密码，初始默认账号信息以实际部署为准。Hue 页面不提供密码重置入口，管理员可以登录 master1 节点上的 Hue 元数据库修改密码。
+Hue 首次登录会创建管理员账号，账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。Hue 页面不提供密码重置入口，管理员可以登录 master1 节点上的 Hue 元数据库修改密码。
 
 1. 登录 master1 节点。
 2. 执行 `mysql` 进入 MySQL 命令行。
@@ -30,7 +30,7 @@ update hue.auth_user set password='<加密后的密码字符串>' where username
 
 ## Spark Notebook 提示 Livy Spark Server 未运行
 
-Hue 首页或 Notebook 页面提示 `The app won't work without a running Livy Spark Server`。Hue 的 Spark 功能集成在 notebook 模块中，Spark 任务依赖 master1 上的 `livyserver`。服务默认已配置，但需要手动开启。
+Hue 首页或 Notebook 页面提示 `The app won't work without a running Livy Spark Server`。Hue 的 Spark 功能集成在 notebook 模块中，Spark 任务依赖 master1 上的 `livyserver`。确认 Livy 服务正在运行；如果服务脚本尚未安装，可以按以下步骤配置。
 
 在 master1 节点执行以下命令开启 Livy 服务。
 

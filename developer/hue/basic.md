@@ -22,7 +22,7 @@ Hive 连接方式和 SQL 示例见[Hive 基础使用](/uhadoop/developer/hive/ba
 
 Hue 的 Spark Notebook 通过 master1 上的 Livy 0.8.0 服务提交 Spark 和 PySpark 作业，Livy 端口为 8998，服务脚本为 `livyserver`。使用 Notebook 前确认集群已安装 Spark，且 Livy 服务正在运行。
 
-页面提示 `The app won't work without a running Livy Spark Server` 时，检查 Livy 服务状态，方法见[Hue 常见问题](/uhadoop/developer/hue/faq)。Spark 交互式开发见[Spark 开发](/uhadoop/developer/spark/develop)。
+页面提示 `The app won't work without a running Livy Spark Server` 时，检查 Livy 服务状态，方法见[Hue 常见问题](/uhadoop/developer/hue/faq)。Spark 交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 
 ## 查看作业
 
@@ -40,6 +40,6 @@ Hue 使用 `useradmin` 应用管理用户和组。管理员登录后进入管理
 - Oozie 工作流、Livy 集成和服务运维见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
 - 日常使用建议见[Hue 最佳实践](/uhadoop/developer/hue/best-practices)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。
-- Hive 连接和 SQL 见[Hive 基础使用](/uhadoop/developer/hive/basic)，Spark 交互式开发见[Spark 开发](/uhadoop/developer/spark/develop)。
+- Hive 连接和 SQL 见[Hive 基础使用](/uhadoop/developer/hive/basic)，Spark 交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 - HDFS 文件和命令见[HDFS概述](/uhadoop/developer/hdfs/overview)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 访问方式和端口见[服务WebUI接入指南](/uhadoop/developer/webui)和[端口配置](/uhadoop/port)。

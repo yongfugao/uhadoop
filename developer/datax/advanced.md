@@ -111,6 +111,6 @@ python /home/hadoop/datax/bin/datax.py <作业文件>
 - 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
-- HDFS 文件和命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，HDFS 服务说明见[HDFS概述](/uhadoop/developer/hdfs/overview)。
+- HDFS 文件和命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，HDFS 服务说明见[HDFS概述](/uhadoop/developer/hdfs/overview)。
 - Hive 服务说明见[Hive概述](/uhadoop/developer/hive/overview)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

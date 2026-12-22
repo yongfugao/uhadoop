@@ -79,5 +79,5 @@ Web UI 提供项目管理、工作流定义、工作流实例、任务实例、�
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 - 使用 Airflow 编排任务见[Airflow概述](/uhadoop/developer/airflow/overview)。
-- DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，HDFS 文件操作见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，HDFS 文件操作见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群故障排查见[故障排查](/uhadoop/user/troubleshooting)。

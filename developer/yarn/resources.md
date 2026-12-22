@@ -6,14 +6,14 @@ YARN 以内存和 vCore 为单位分配容器资源。应用程序提交时向 R
 
 NodeManager 管理每个节点可分配给 YARN 的资源，调度器管理单个容器可申请的资源范围。相关参数在 `yarn-site.xml` 中配置。
 
-| 参数 | 说明 | 默认值 |
-| --- | --- | --- |
-| `yarn.nodemanager.resource.memory-mb` | NodeManager 可分配给容器的总内存 | 以实际配置为准 |
-| `yarn.nodemanager.resource.cpu-vcores` | NodeManager 可分配给容器的 vCore 数量 | 以实际配置为准 |
-| `yarn.scheduler.minimum-allocation-mb` | 单个容器可申请的最小内存 | 1024 |
-| `yarn.scheduler.minimum-allocation-vcores` | 单个容器可申请的最小 vCore 数量 | 1 |
-| `yarn.scheduler.maximum-allocation-mb` | 单个容器可申请的最大内存 | 8096 |
-| `yarn.scheduler.maximum-allocation-vcores` | 单个容器可申请的最大 vCore 数量 | 4 |
+| 参数 | 说明 |
+| --- | --- |
+| `yarn.nodemanager.resource.memory-mb` | NodeManager 可分配给容器的总内存 |
+| `yarn.nodemanager.resource.cpu-vcores` | NodeManager 可分配给容器的 vCore 数量 |
+| `yarn.scheduler.minimum-allocation-mb` | 单个容器可申请的最小内存 |
+| `yarn.scheduler.minimum-allocation-vcores` | 单个容器可申请的最小 vCore 数量 |
+| `yarn.scheduler.maximum-allocation-mb` | 单个容器可申请的最大内存 |
+| `yarn.scheduler.maximum-allocation-vcores` | 单个容器可申请的最大 vCore 数量 |
 
 应用程序申请的资源量小于最小分配值时，YARN 按最小分配值分配。申请量超过最大分配值时，申请失败并抛出异常。申请量在最小值和最大值之间时，YARN 按规整化因子向上取整到最近的整数倍。
 
@@ -21,7 +21,7 @@ NodeManager 管理每个节点可分配给 YARN 的资源，调度器管理单�
 
 规整化计算公式为 `ceil(a / b) * b`，其中 `a` 是应用程序申请的资源量，`b` 是规整化因子。例如最小分配内存为 1024 MB 时，申请 1500 MB 内存，规整化因子为 1024 时得到 2048 MB，规整化因子为 512 时得到 1536 MB。
 
-当前版本 UHadoop 集群默认使用 Fair Scheduler，实际调度器和参数值以 `yarn-site.xml` 中的 `yarn.resourcemanager.scheduler.class` 等配置为准。参数实际值优先于本文默认值。调度器说明见[YARN调度器](/uhadoop/developer/yarn/scheduler)。
+当前版本 UHadoop 集群默认使用 Fair Scheduler，实际调度器和参数值以 `yarn-site.xml` 中的配置为准。调度器说明见[YARN调度器](/uhadoop/developer/yarn/scheduler)。
 
 ## 修改资源参数
 

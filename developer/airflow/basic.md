@@ -29,7 +29,7 @@ with DAG(
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,
-    tags=["doc"],
+    tags=["example"],
 ) as dag:
     hello = BashOperator(
         task_id="hello",
