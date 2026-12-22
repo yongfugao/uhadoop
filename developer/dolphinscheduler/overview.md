@@ -1,4 +1,4 @@
-# DolphinScheduler 服务概览
+# DolphinScheduler概述
 
 DolphinScheduler 是可视化的工作流调度系统。UHadoop 集群在 master1 节点部署 DolphinScheduler 3.1.9，用于定义工作流、编排任务依赖、配置定时调度和查看任务实例。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点的主机名，`******` 为实际集群标识。
 
@@ -28,7 +28,7 @@ DolphinScheduler 安装在 `/home/dolphinscheduler/dolphinscheduler`，该路径
 | `/data/dolphinscheduler` | 数据目录，`common.properties` 中的 `data.basedir.path` |
 | `/var/log/dolphinscheduler` | 日志目录，软链接到 `/data/.log/dolphinscheduler` |
 
-## 主要配置文件
+## 配置文件与环境
 
 配置文件位于安装目录下的 `conf/` 和各角色目录中。常用文件和用途如下。
 
@@ -54,7 +54,7 @@ DolphinScheduler 安装在 `/home/dolphinscheduler/dolphinscheduler`，该路径
 - `HIVE_HOME=/home/hadoop/hive`，`FLINK_HOME=/home/hadoop/flink`。
 - `PYTHON_HOME=/usr/bin/python`。
 
-配置文件修改后需要重启对应服务，步骤见[DolphinScheduler 运维管理](/uhadoop/developer/dolphinscheduler/operations)。
+配置文件修改后需要重启对应服务，步骤见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 
 ## 登录与健康检查
 
@@ -70,14 +70,14 @@ curl http://<master1>:12345/dolphinscheduler/actuator/health
 
 Web UI 提供项目管理、工作流定义、工作流实例、任务实例、资源中心、数据源中心、监控中心和安全中心等功能。界面语言可能随浏览器或用户设置变化。
 
-工作流创建和任务配置方法见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
+工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)，调度与运维见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 
 ## 相关页面
 
-以下页面提供 DolphinScheduler 的配置、使用和运维说明。
-
-- 工作流创建与任务配置见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
-- 服务启停、配置修改和故障处理见[DolphinScheduler 运维管理](/uhadoop/developer/dolphinscheduler/operations)。
-- Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。
-- HDFS 文件操作见[HDFS 命令参考](/uhadoop/developer/hdfs/commands)，YARN 应用查看见[YARN 作业运行与查看](/uhadoop/developer/yarn/jobs)。
-- 常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。
+- 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
+- 服务启停、配置修改和排查操作见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+- 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
+- 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
+- 使用 Airflow 编排任务见[Airflow概述](/uhadoop/developer/airflow/overview)。
+- DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，HDFS 文件操作见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群故障排查见[故障排查](/uhadoop/user/troubleshooting)。
