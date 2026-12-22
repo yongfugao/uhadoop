@@ -6,13 +6,13 @@
 
 优先在控制台重启服务。进入集群管理，打开**服务管理**页面，选择 YARN 服务后点击重启。服务异常或参数修改后需要使配置生效时，可以通过该操作重启。详细说明见[服务管理](/uhadoop/guide/service/index)。
 
-也可以在集群节点上使用服务脚本重启单个角色。Master 节点上的 ResourceManager 服务名为 `hadoop-yarn-resourcemanager`，Core 和 Task 节点上的 NodeManager 服务名为 `hadoop-yarn-nodemanager`。在对应节点执行 `service hadoop-yarn-resourcemanager restart` 或 `service hadoop-yarn-nodemanager restart`。
+也可以在集群节点上使用服务脚本重启单个角色。Master 节点上的 ResourceManager 服务名为 `hadoop-yarn-resourcemanager`，Core 和 Task 节点上的 NodeManager 服务名为 `hadoop-yarn-nodemanager`。在对应节点以 root 用户执行 `service hadoop-yarn-resourcemanager restart` 或 `service hadoop-yarn-nodemanager restart`。
 
 ## 查看 ResourceManager HA 状态
 
 ResourceManager 部署在 master1 和 master2 上，组成高可用集群。同一时刻只有一个节点处于 Active 状态，另一个处于 Standby 状态。YARN 客户端会在 rm1 和 rm2 之间自动切换，不需要在提交任务时写死 Active Master 地址。
 
-可以通过 master1 或 master2 的 23188 端口 Web UI 查看当前 Active ResourceManager，也可以通过控制台集群概览查看集群信息。Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群概览见[集群概览](/uhadoop/guide/instance/detail)。
+可以通过 master1 或 master2 的 23188 端口 Web UI 查看当前 Active ResourceManager。Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。
 
 ## 查看 NodeManager 节点
 

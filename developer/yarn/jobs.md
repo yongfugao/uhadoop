@@ -11,7 +11,7 @@ hadoop jar /home/hadoop/hadoop-examples.jar teragen 100 /tmp/terasort_input
 hadoop jar /home/hadoop/hadoop-examples.jar terasort /tmp/terasort_input /tmp/terasort_output
 ```
 
-两条命令执行完成后，`teragen` 和 `terasort` 任务均以 `FINISHED SUCCEEDED` 结束。示例 jar 位于 `/home/hadoop/hadoop-examples.jar`，也可以使用 `/home/hadoop/share/hadoop/mapreduce/hadoop-mapreduce-examples-3.3.4.jar`。
+两条命令执行完成后，`teragen` 和 `terasort` 任务均以 `FINISHED SUCCEEDED` 结束。示例 jar 位于 `/home/hadoop/hadoop-examples.jar`。如果该路径下没有示例 jar，可以使用 `/home/hadoop/share/hadoop/mapreduce/` 目录中对应版本的 `hadoop-mapreduce-examples-*.jar`。
 
 作业结束后如需清理临时数据，执行以下命令。
 

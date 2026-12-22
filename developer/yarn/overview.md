@@ -4,7 +4,7 @@ YARN 是 UHadoop 集群的资源调度与作业运行组件，负责管理计算
 
 ## 角色与运行方式
 
-YARN 运行在 Master、Core、Task 节点上，其中 ResourceManager 在 Master 节点主备部署。
+ResourceManager 运行在 Master 节点，NodeManager 运行在 Core 和 Task 节点。
 
 - ResourceManager：部署在 master1 和 master2 上，组成高可用集群。同一时刻只有一个 ResourceManager 处于 Active 状态，另一个处于 Standby 状态。ResourceManager 通过 ZooKeeper 完成自动主备切换。
 - NodeManager：运行在 Core 节点和 Task 节点上，管理本节点的资源并运行容器。Task 节点只执行计算任务，不存储 HDFS 数据。Core 节点同时存储 HDFS 数据并运行 NodeManager。
@@ -31,7 +31,7 @@ YARN 相关服务的默认端口如下。完整端口列表见[端口配置](/uh
 | MapReduce JobHistoryServer Web UI | master2（以实际集群为准） | 19888 | 作业历史页面 |
 | MapReduce JobHistoryServer RPC | master2（以实际集群为准） | 10020 | `mapreduce.jobhistory.address` |
 
-ResourceManager 高可用部署在 master1 和 master2 上，YARN 客户端会在 rm1 和 rm2 之间自动切换，不需要在提交任务时指定 Active Master 地址。MapReduce JobHistoryServer 通常部署在 master2，Web 端口为 19888，`mapreduce.jobhistory.address` 通常为 `master2:10020`，实际以集群为准。
+ResourceManager 高可用部署在 master1 和 master2 上，YARN 客户端会在 rm1 和 rm2 之间自动切换，不需要在提交任务时指定 Active Master 地址。MapReduce JobHistoryServer 通常部署在 master2，Web 端口为 19888，RPC 端口为 10020，实际以集群为准。
 
 ## 访问方式
 

@@ -68,7 +68,7 @@ WebHDFS 的文件读写请求由 NameNode 返回 HTTP 307，响应头 `Location`
 
 HttpFS 运行在 Master 节点，master1 和 master2 的 14000 端口都提供 HttpFS 服务。使用 HttpFS 的机器只需要访问 Master 节点，不要求访问每个 DataNode。HttpFS 是代理 Web 应用，性能上会有一定开销。
 
-HttpFS 请求必须在 URL 中携带 `user.name`，否则服务端返回 HTTP 401 `Authentication required`。以下示例使用 master1。当前集群的 master2 同样在 14000 端口提供 HttpFS 服务。
+HttpFS 请求必须在 URL 中携带 `user.name`，否则服务端返回 HTTP 401 `Authentication required`。以下示例使用 master1，也可以将主机名替换为 master2。
 
 ### 创建文件
 

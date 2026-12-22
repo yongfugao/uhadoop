@@ -16,7 +16,7 @@
 | ZKFC | `hadoop-hdfs-zkfc` | master1、master2 |
 | HttpFS | `hadoop-hdfs-httpfs` | master1、master2 |
 
-在对应节点执行 `service <服务名称> restart`。例如重启 NameNode 执行 `service hadoop-hdfs-namenode restart`。重启整个 Hadoop 服务时使用控制台的服务管理页面。
+在对应节点以 root 用户执行 `service <服务名称> restart`。例如重启 NameNode 执行 `service hadoop-hdfs-namenode restart`。重启整个 Hadoop 服务时使用控制台的服务管理页面。
 
 ## 查看集群状态与 DataNode 信息
 
@@ -42,7 +42,7 @@ uhadoop-******-master2:8020 standby
 
 ## 检查文件系统健康
 
-执行 `hdfs fsck /` 检查根路径下的文件系统健康状态。输出末尾为 `The filesystem under path '/' is HEALTHY` 表示文件系统健康。输出示例中的数值随集群变化，示例如下。
+执行 `hdfs fsck /` 检查根路径下的文件系统健康状态。输出末尾为 `The filesystem under path '/' is HEALTHY` 表示文件系统健康。输出中的数值随集群数据变化，示例输出如下。
 
 ```text
 Total size:    455660769497 B (Total open files size: 44723814 B)
