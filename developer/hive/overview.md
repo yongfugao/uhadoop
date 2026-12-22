@@ -10,7 +10,7 @@ HiveServer2 运行在 master2 上，监听 10000 端口，提供 Beeline 和 JDB
 
 元数据存储使用 master1 上的 MySQL 数据库，Hive 仓库目录为 `/user/hive/warehouse`。集群支持元数据独立管理，说明见[元数据管理](/uhadoop/guide/instance/metadb)。
 
-Hive 默认执行引擎为 MapReduce，即 `hive.execution.engine=mr`。集群已安装 Tez 0.10.2，安装路径为 `/home/hadoop/tez`，在会话中设置 `hive.execution.engine=tez` 后可以使用 Tez 执行查询。UHadoop 暂不支持 Hive on Spark，需要使用 Spark SQL 时见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
+Hive 默认执行引擎为 MapReduce，即 `hive.execution.engine=mr`。集群已安装 Tez 0.10.2，安装路径为 `/home/hadoop/tez`，在会话中设置 `hive.execution.engine=tez` 后可以使用 Tez 执行查询。集群已配置 Hive on Spark 依赖，在会话中设置 `hive.execution.engine=spark` 后可以使用 Spark 执行查询。需要通过 Spark SQL 访问 Hive 时见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
 
 ## 服务与端口
 

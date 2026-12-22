@@ -47,8 +47,11 @@ with DAG(
 ```bash
 airflow dags list
 airflow tasks list datax_job
+airflow dags unpause datax_job
 airflow dags trigger datax_job
 ```
+
+如果 DAG 已暂停，先执行 `airflow dags unpause datax_job` 恢复，再触发运行。
 
 执行任务的日志可以在 Airflow Web UI 中查看，服务日志和任务日志路径见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。Airflow 命令行环境设置见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)。
 

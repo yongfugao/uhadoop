@@ -133,7 +133,7 @@ hadoop fs -mkdir -p /tmp/datax_verify
                 "type": "string"
               }
             ],
-            "writeMode": "append",
+            "writeMode": "truncate",
             "fieldDelimiter": "\t",
             "compress": ""
           }

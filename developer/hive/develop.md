@@ -119,7 +119,7 @@ SELECT * FROM t_hive_hbase;
 
 ## 关于 Hive on Spark
 
-UHadoop 暂不支持 Hive on Spark。需要使用 Spark SQL 查询 Hive 表时，使用 `spark-sql` 或 `spark-shell`，操作见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
+集群支持 Hive on Spark。在 Hive 会话中执行 `SET hive.execution.engine=spark;` 后，查询使用 Spark 执行。需要通过 Spark SQL 查询 Hive 表时，使用 `spark-sql` 或 `spark-shell`，操作见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
 
 ## 相关页面
 

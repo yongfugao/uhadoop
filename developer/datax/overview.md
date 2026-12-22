@@ -66,5 +66,5 @@ DataX 可以作为调度任务中的一个命令执行。Airflow 使用 `BashOpe
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 与调度集成](/uhadoop/developer/datax/integration)。
 - Airflow 任务编排见[Airflow 服务概览](/uhadoop/developer/airflow/overview)，DolphinScheduler 工作流见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
 - HDFS 文件和权限操作见[HDFS 服务概览](/uhadoop/developer/hdfs/overview)和[HDFS 命令参考](/uhadoop/developer/hdfs/commands)。
-- YARN 作业查看见[YARN 作业运行与查看](/uhadoop/developer/yarn/jobs)，Hive 连接见[Hive 连接](/uhadoop/developer/hive/connect)。
+- YARN 作业查看见[YARN 作业运行与查看](/uhadoop/developer/yarn/jobs)，Hive 连接见[Hive 连接与 SQL 操作](/uhadoop/developer/hive/connect)。
 - 常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。

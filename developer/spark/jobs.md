@@ -35,7 +35,7 @@ spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-cor
 Scala 和 Java 示例位于 `/home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar`。以 cluster 模式提交 SparkPi 示例如下。
 
 ```bash
-spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.examples.SparkPi /home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar 10
+spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.examples.SparkPi --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G /home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar 10
 ```
 
 示例程序使用的数据文件位于 `/home/hadoop/spark/examples/src/main/resources/`。cluster 模式的输出写入 YARN 日志，查看方法见下文。

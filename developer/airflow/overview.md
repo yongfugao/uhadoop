@@ -47,7 +47,7 @@ Airflow 的元数据保存在 master1 本地的 MySQL 数据库中，Airflow 通
 
 Web UI 地址为 `http://<master1>:8999`，其中 `<master1>` 为 master1 节点地址。访问前需要放通 master1 的 8999 端口或通过 EIP 访问，方法见[服务WebUI接入指南](/uhadoop/developer/webui)。访问根路径会跳转到登录页面。
 
-Webserver 使用 Flask-AppBuilder 数据库认证。系统中有管理员用户 `admin`，角色为 `Admin`。密码未在文档中提供。重置密码的方法见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
+Webserver 使用 Flask-AppBuilder 数据库认证。系统中有管理员用户 `admin`，角色为 `Admin`。管理员密码在集群部署时设置，忘记密码时可以重置，方法见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
 
 Webserver 的健康检查地址为 `http://localhost:8999/health`。在 master1 上访问该地址返回 HTTP 200 表示 Webserver 正常。
 

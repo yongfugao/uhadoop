@@ -17,7 +17,7 @@ airflow version
 
 ## 编写 DAG 文件
 
-以下 DAG 示例包含一个 `BashOperator` 任务，任务执行 `echo hello_uhadoop`。在 Airflow 2.10.5 中，`BashOperator` 从 `airflow.operators.bash` 导入。
+以下 DAG 示例包含一个 `BashOperator` 任务，任务执行 `echo hello_airflow`。在 Airflow 2.10.5 中，`BashOperator` 从 `airflow.operators.bash` 导入。
 
 ```python
 from datetime import datetime
@@ -25,7 +25,7 @@ from airflow import DAG
 from airflow.operators.bash import BashOperator
 
 with DAG(
-    dag_id="doc_verify_dag",
+    dag_id="hello_dag",
     start_date=datetime(2026, 1, 1),
     schedule=None,
     catchup=False,
@@ -33,7 +33,7 @@ with DAG(
 ) as dag:
     hello = BashOperator(
         task_id="hello",
-        bash_command="echo hello_uhadoop",
+        bash_command="echo hello_airflow",
     )
 ```
 
@@ -41,10 +41,10 @@ with DAG(
 
 ## 部署 DAG 文件
 
-将 DAG 文件保存到 master1 的 `/home/hadoop/airflow/dags` 目录，例如 `/home/hadoop/airflow/dags/doc_verify_dag.py`。确认文件所有者为 `hadoop`，Scheduler 进程可以读取该文件。
+将 DAG 文件保存到 master1 的 `/home/hadoop/airflow/dags` 目录，例如 `/home/hadoop/airflow/dags/hello_dag.py`。确认文件所有者为 `hadoop`，Scheduler 进程可以读取该文件。
 
 ```bash
-chown hadoop /home/hadoop/airflow/dags/doc_verify_dag.py
+chown hadoop /home/hadoop/airflow/dags/hello_dag.py
 ```
 
 Scheduler 会自动解析 DAG 目录中的文件，不需要重启服务。等待 Scheduler 完成解析后，使用以下命令检查加载结果。
@@ -54,26 +54,27 @@ airflow dags list
 airflow dags list-import-errors
 ```
 
-`airflow dags list` 的输出中出现 `doc_verify_dag` 表示 DAG 加载成功。`airflow dags list-import-errors` 用于查看导入失败的 DAG 和错误信息。如果 DAG 未显示或存在导入错误，检查 Python 语法、依赖包和 Scheduler 日志。
+`airflow dags list` 的输出中出现 `hello_dag` 表示 DAG 加载成功。`airflow dags list-import-errors` 用于查看导入失败的 DAG 和错误信息。如果 DAG 未显示或存在导入错误，检查 Python 语法、依赖包和 Scheduler 日志。
 
 ## 测试和触发 DAG
 
 使用以下命令查看 DAG 的任务列表。
 
 ```bash
-airflow tasks list doc_verify_dag
+airflow tasks list hello_dag
 ```
 
 输出包含任务 `hello`。使用 `airflow dags test` 在命令行执行一次 DAG，验证任务可以正常运行。
 
 ```bash
-airflow dags test doc_verify_dag 2026-12-22
+airflow dags test hello_dag 2026-12-22
 ```
 
-执行成功时，任务日志包含 `hello_uhadoop`，任务状态为 success。在命令行手动触发一次 DAG 运行可以使用以下命令。
+执行成功时，任务日志包含 `hello_airflow`，任务状态为 success。在命令行手动触发一次 DAG 运行前，确认 DAG 未处于暂停状态。如果 DAG 已暂停，先执行 `airflow dags unpause hello_dag` 恢复。
 
 ```bash
-airflow dags trigger doc_verify_dag
+airflow dags unpause hello_dag
+airflow dags trigger hello_dag
 ```
 
 运行状态和任务日志可以在 Web UI 中查看。DAG 运行日志位于 `/var/log/airflow`，具体路径由 `airflow.cfg` 中的日志配置决定。服务日志和日志目录说明见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
@@ -97,7 +98,7 @@ with DAG(
 ) as dag:
     hello = BashOperator(
         task_id="hello",
-        bash_command="echo hello_uhadoop",
+        bash_command="echo hello_airflow",
     )
 ```
 

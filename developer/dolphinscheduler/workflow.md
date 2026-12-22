@@ -66,5 +66,5 @@ DataX 作业的编写方法见[DataX 作业配置与执行](/uhadoop/developer/d
 - 服务角色、安装路径和登录方式见[DolphinScheduler 服务概览](/uhadoop/developer/dolphinscheduler/overview)。
 - 服务启停、配置文件和故障处理见[DolphinScheduler 运维管理](/uhadoop/developer/dolphinscheduler/operations)。
 - DataX 作业配置见[DataX 作业配置与执行](/uhadoop/developer/datax/job)。
-- Spark 作业说明见[Spark 作业](/uhadoop/developer/spark/jobs)，Hive 连接说明见[Hive 连接](/uhadoop/developer/hive/connect)。
+- Spark 作业说明见[Spark 作业提交](/uhadoop/developer/spark/jobs)，Hive 连接说明见[Hive 连接](/uhadoop/developer/hive/connect)。
 - 常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。

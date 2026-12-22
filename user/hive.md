@@ -4,8 +4,13 @@
 
 ## Hive执行sql任务太慢，是否可以支持hive on spark？
 
-UHadoop暂时未支持hive on
-spark，但可通过使用[Spark-sql](http://docs.ucloud.cn/uhadoop/developer/sparkdev#spark-sql)代替，或者启用[Spark-thriftserver](http://docs.ucloud.cn/uhadoop/developer/sparkdev#spark-thriftserver)，通过beeline进行连接。
+当前版本 UHadoop 的 Hive 支持 Hive on Spark。可以在 Hive 会话中执行以下语句切换执行引擎：
+
+```
+SET hive.execution.engine=spark;
+```
+
+也可以使用 [Spark SQL](/uhadoop/developer/spark/interactive) 代替，或者启用 Spark ThriftServer（见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)），通过 beeline 进行连接。执行引擎和 Tez 配置见[Hive 连接与 SQL 操作](/uhadoop/developer/hive/connect)。
 
 ## 执行SQL语句时，map/reduce任务内存不足怎么办？
 

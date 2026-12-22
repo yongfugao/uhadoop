@@ -11,7 +11,7 @@ DolphinScheduler 的主要角色和依赖如下。
 | API Server | master1 | 12345 | 提供 HTTP 接口和 Web UI，上下文路径为 `/dolphinscheduler/` |
 | Master Server | master1 | 5678，配置中也包含 5679 | 工作流调度和任务分配 |
 | Worker Server | Core 节点 | 1234 | 执行任务，向 ZooKeeper 注册 |
-| Alert Server | master1 | 50052 | 告警服务 |
+| Alert Server | 以实际部署为准 | 50052 | 告警服务 |
 | MySQL 元数据库 | master1 | 3306 | 数据库名称为 `dolphinscheduler`，保存工作流和调度元数据 |
 | ZooKeeper | 集群 ZooKeeper | - | 服务注册，节点路径为 `/dolphinscheduler/nodes/master` 和 `/dolphinscheduler/nodes/worker` |
 | HDFS 资源目录 | HDFS | - | 资源中心文件存储在 `/dolphinscheduler` 目录 |

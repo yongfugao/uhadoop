@@ -17,7 +17,7 @@ service dolphinscheduler-masterserver restart
 
 服务脚本封装了安装目录下的 `dolphinscheduler-daemon.sh`。`bin/` 目录还包含 `start-all.sh`、`stop-all.sh` 和 `status-all.sh`。
 
-Worker 部署在 Core 节点，Alert Server 部署在 master1。使用 `dolphinscheduler-daemon.sh` 启停这两个角色。以 Worker 为例，在 Core 节点执行以下命令。
+Worker 部署在 Core 节点，Alert Server 的部署节点以实际集群为准。使用 `dolphinscheduler-daemon.sh` 启停这两个角色。以 Worker 为例，在 Core 节点执行以下命令。
 
 ```bash
 sh /home/dolphinscheduler/dolphinscheduler/bin/dolphinscheduler-daemon.sh status worker-server
@@ -140,5 +140,5 @@ DataX 作业失败时，检查 Shell 命令是否在 `/home/hadoop/conf` 目录�
 - 工作流创建和任务配置见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
 - 使用 Airflow 编排任务见[Airflow 服务概览](/uhadoop/developer/airflow/overview)。
 - DataX 作业配置与调度集成见[DataX 作业配置与执行](/uhadoop/developer/datax/job)和[DataX 与调度集成](/uhadoop/developer/datax/integration)。
-- Hive 运维见[Hive 运维管理](/uhadoop/developer/hive/operations)，Spark 运维见[Spark 运维管理](/uhadoop/developer/spark/operations)，YARN 运维见[YARN 运维管理](/uhadoop/developer/yarn/operations)。
+- Hive 运维见[Hive 运维管理](/uhadoop/developer/hive/operations)，Spark 运维见[Spark 运维与调优](/uhadoop/developer/spark/operations)，YARN 运维见[YARN 运维管理](/uhadoop/developer/yarn/operations)。
 - 常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。

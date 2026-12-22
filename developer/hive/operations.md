@@ -26,7 +26,7 @@ HiveServer2 监听 master2 的 10000 端口。重启完成后可以执行 `beeli
 
 Hive 配置目录为 `/home/hadoop/hive/conf`，主配置文件为 `hive-site.xml`。优先在控制台[服务管理](/uhadoop/guide/service/index)页面的参数配置中修改 `hive-site.xml` 参数，修改后重启 Hive 服务使参数生效。修改前确认参数影响范围，避免多个任务同时受影响。
 
-`hive-site.xml` 中的 Metastore 地址指向 `thrift://uhadoop-******-master1:9083,thrift://uhadoop-******-master2:9083`。执行引擎由 `hive.execution.engine` 控制，默认值为 `mr`。集群已安装 Tez 0.10.2，可以按需设置为 `tez`。是否修改执行引擎需要结合查询类型和资源使用情况判断。
+`hive-site.xml` 中的 Metastore 地址指向 `thrift://uhadoop-******-master1:9083,thrift://uhadoop-******-master2:9083`。执行引擎由 `hive.execution.engine` 控制，默认值为 `mr`。集群已安装 Tez 0.10.2 并配置了 Hive on Spark，可以按需设置为 `tez` 或 `spark`。是否修改执行引擎需要结合查询类型和资源使用情况判断。
 
 ## 内存与查询参数
 

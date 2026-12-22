@@ -95,7 +95,14 @@ SELECT 1;
 SET hive.execution.engine=mr;
 ```
 
-该设置只对当前会话生效。需要持久修改时，在 `hive-site.xml` 中设置 `hive.execution.engine`，修改方法见[Hive 运维管理](/uhadoop/developer/hive/operations)。UHadoop 暂不支持 Hive on Spark，需要使用 Spark SQL 时见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
+集群同时支持使用 Spark 作为 Hive 执行引擎。在会话中执行 `SET hive.execution.engine=spark;` 后，查询通过 Hive on Spark 执行。
+
+```sql
+SET hive.execution.engine=spark;
+SELECT 1;
+```
+
+该设置只对当前会话生效。需要持久修改时，在 `hive-site.xml` 中设置 `hive.execution.engine`，修改方法见[Hive 运维管理](/uhadoop/developer/hive/operations)。需要使用 Spark SQL 时见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
 
 ## 在 Hue 中执行 SQL
 
