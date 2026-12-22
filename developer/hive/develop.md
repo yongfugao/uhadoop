@@ -1,6 +1,6 @@
-# Hive 开发与扩展
+# Hive 开发指南
 
-本文介绍 Hive 的 UDF 开发、RegexSerDe 正则解析和 HBase 外部表。示例按集群的 Hive 3.1.3 和 Hadoop 3.3.4 编写，命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+本文介绍 Hive 的 UDF 开发和 RegexSerDe 正则解析。示例按集群的 Hive 3.1.3 和 Hadoop 3.3.4 编写，命令以 `hadoop` 用户在 Master 或 Client 节点执行。
 
 ## 开发 UDF
 
@@ -83,51 +83,12 @@ SELECT * FROM logs;
 
 查询结果返回 `host01` 和 `user01` 两个字段。使用完成后可以执行 `DROP TABLE logs;` 删除测试表。
 
-## 创建 HBase 外部表
-
-Hive 可以通过 HBaseStorageHandler 创建外部表，使用 SQL 读取 HBase 中的数据。使用前需要集群已安装并开启 HBase 服务。HBase Shell 操作见[HBase 开发指南](/uhadoop/developer/hbasedev)。
-
-先在 HBase Shell 中创建表 `t1` 并写入数据。
-
-```
-create 't1', {NAME => 'f1', VERSIONS => 2}
-put 't1', 'rowkey001', 'f1:col1', 'value01'
-put 't1', 'rowkey001', 'f1:col2', 'value02'
-put 't1', 'rowkey001', 'f1:colf', 'value03'
-scan 't1'
-```
-
-在 Hive 中创建外部表 `t_hive_hbase`，将 rowkey 映射为 `:key`，将列族 `f1` 映射为 `map<STRING,STRING>`。
-
-```sql
-CREATE EXTERNAL TABLE t_hive_hbase (
-  rowkey STRING,
-  cf MAP<STRING,STRING>
-)
-STORED BY 'org.apache.hadoop.hive.hbase.HBaseStorageHandler'
-WITH SERDEPROPERTIES ("hbase.columns.mapping" = ":key,f1:")
-TBLPROPERTIES ("hbase.table.name" = "t1");
-```
-
-执行查询读取 HBase 数据。
-
-```sql
-SELECT * FROM t_hive_hbase;
-```
-
-查询结果返回 rowkey 和 `f1` 列族中的列值。
-
-## 关于 Hive on Spark
-
-集群支持 Hive on Spark。在 Hive 会话中执行 `SET hive.execution.engine=spark;` 后，查询使用 Spark 执行。需要通过 Spark SQL 查询 Hive 表时，使用 `spark-sql` 或 `spark-shell`，操作见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
-
 ## 相关页面
 
-以下页面提供 Hive 的概览、连接和运维说明。
-
-- 组件架构、端口和配置路径见[Hive 服务概览](/uhadoop/developer/hive/overview)。
-- Hive CLI、Beeline 和 JDBC 连接见[Hive 连接与 SQL 操作](/uhadoop/developer/hive/connect)。
-- 服务重启、参数配置和常见问题见[Hive 运维管理](/uhadoop/developer/hive/operations)。
-- HBase Shell 和 HBase 开发见[HBase 开发指南](/uhadoop/developer/hbasedev)。
-- Spark 访问 Hive 见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)。
-- 常见问题汇总见 [Hive FAQ](/uhadoop/user/hive)。
+- [Hive概述](/uhadoop/developer/hive/overview)介绍组件架构、端口和配置路径。
+- [Hive 基础使用](/uhadoop/developer/hive/basic)介绍连接方式、SQL 操作和执行引擎切换。
+- [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍服务重启、参数配置和调优。
+- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表和引擎实践建议。
+- [Hive 常见问题](/uhadoop/developer/hive/faq)汇总常见问题。
+- [HBase 开发指南](/uhadoop/developer/hbasedev)介绍 HBase Shell 和开发操作。
+- [Hive FAQ](/uhadoop/user/hive)提供用户侧问题汇总。
