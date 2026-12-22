@@ -28,4 +28,4 @@ HBase默认采用HA方式部署，2个HMaster分别部署于master1与master2，
 
 ## 5. Spark
 
-Spark采用On Yarn模式，具体可参考[Spark 服务概览](/uhadoop/developer/spark/overview)。
+Spark采用On Yarn模式，具体可参考[Spark概述](/uhadoop/developer/spark/overview)。

@@ -10,7 +10,7 @@
 SET hive.execution.engine=spark;
 ```
 
-也可以使用 [Spark SQL](/uhadoop/developer/spark/interactive) 代替，或者启用 Spark ThriftServer（见[Spark 交互式开发与 Hive 访问](/uhadoop/developer/spark/interactive)），通过 beeline 进行连接。执行引擎和 Tez 配置见[Hive 连接与 SQL 操作](/uhadoop/developer/hive/connect)。
+也可以使用 [Spark SQL](/uhadoop/developer/spark/basic) 代替，或者启用 Spark ThriftServer（见[Spark 高阶使用](/uhadoop/developer/spark/advanced)），通过 beeline 进行连接。执行引擎和 Tez 配置见[Hive 基础使用](/uhadoop/developer/hive/basic)。
 
 ## 执行SQL语句时，map/reduce任务内存不足怎么办？
 
