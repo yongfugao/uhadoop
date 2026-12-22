@@ -87,7 +87,7 @@ Dependencies的artifact增加如下两个（这里选择从集群本地文件读
 ####  hive notebooke中创建查询
 
 
-hive详细使用请参考：https://doc.ucloud.cn/analysis/uhadoop/developer/hivedev
+Hive 详细使用请参考[Hive 服务概览](/uhadoop/developer/hive/overview)。
 
 点击打开上一步创建的/test/hive notebook， 在notebook中创建一个paragraph，输入如下：
 

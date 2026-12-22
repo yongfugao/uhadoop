@@ -134,7 +134,7 @@ hbase(main):005:0> major_compact 'test-nolzo'
 
 ## 3. 使用Hive读取HBase数据
 
-请参考[Hive应用开发](https://docs.ucloud.cn/uhadoop/developer/hivedev#hive外表读取hbase数据)
+请参考[Hive 开发与扩展](/uhadoop/developer/hive/develop)中的 Hive 读取 HBase 数据说明
 
 ## 4. HBase应用开发
 

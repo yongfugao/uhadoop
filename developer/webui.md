@@ -12,6 +12,7 @@
 | Spark HistoryServer | master2          | 18080    |
 | Flink HistoryServer | master1          | 8082     |
 | Airflow WebUI       | master1          | 8999     |
+| DolphinScheduler    | master1          | 12345    |
 
 说明：
 
