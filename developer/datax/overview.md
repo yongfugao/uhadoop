@@ -1,6 +1,6 @@
-# DataX 服务概览
+# DataX概述
 
-DataX 是异构数据源离线同步工具，通过读取插件和写入插件在数据源之间同步数据。UHadoop 集群安装 DataX 202303，只提供命令行工具，没有常驻服务。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
+DataX 是异构数据源离线同步工具，通过读取插件和写入插件在数据源之间同步数据。UHadoop 集群安装 DataX 202303，只提供命令行工具，没有常驻服务。
 
 ## 版本与运行环境
 
@@ -52,19 +52,18 @@ DataX 日志写入安装目录下的 `log/<YYYY-MM-DD>/`，当前路径为 `/hom
 python /home/hadoop/datax/bin/datax.py --help
 ```
 
-帮助中包含 `-j/--jvm`、`--jobid`、`-m/--mode`、`-p/--params`、`-r/--reader` 和 `-w/--writer` 等参数。作业配置、运行参数和常见错误说明见[DataX 作业配置与执行](/uhadoop/developer/datax/job)。
+帮助中包含 `-j/--jvm`、`--jobid`、`-m/--mode`、`-p/--params`、`-r/--reader` 和 `-w/--writer` 等参数。作业配置和执行方法见[DataX 基础使用](/uhadoop/developer/datax/basic)，HDFS 写入和参数说明见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 
 ## 与调度系统集成
 
-DataX 可以作为调度任务中的一个命令执行。Airflow 使用 `BashOperator` 调用 DataX，DolphinScheduler 使用 Shell 任务调用 DataX。也可以在 DolphinScheduler 中配置 DataX 任务类型，但需要在 `dolphinscheduler_env.sh` 中额外设置 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER`。集成示例和配置方法见[DataX 与调度集成](/uhadoop/developer/datax/integration)。
+DataX 可以作为调度任务中的一个命令执行。Airflow 使用 `BashOperator` 调用 DataX，DolphinScheduler 使用 Shell 任务调用 DataX。也可以在 DolphinScheduler 中配置 DataX 任务类型，但需要在 `dolphinscheduler_env.sh` 中额外设置 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER`。集成示例和配置方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 
 ## 相关页面
 
-以下页面提供 DataX 及相关组件的说明。
-
-- 作业结构、示例配置和运行方法见[DataX 作业配置与执行](/uhadoop/developer/datax/job)。
-- Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 与调度集成](/uhadoop/developer/datax/integration)。
-- Airflow 任务编排见[Airflow 服务概览](/uhadoop/developer/airflow/overview)，DolphinScheduler 工作流见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
-- HDFS 文件和权限操作见[HDFS 服务概览](/uhadoop/developer/hdfs/overview)和[HDFS 命令参考](/uhadoop/developer/hdfs/commands)。
-- YARN 作业查看见[YARN 作业运行与查看](/uhadoop/developer/yarn/jobs)，Hive 连接见[Hive 连接与 SQL 操作](/uhadoop/developer/hive/connect)。
-- 常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。
+- 作业结构、示例配置和运行方法见[DataX 基础使用](/uhadoop/developer/datax/basic)。
+- HDFS 写入示例和作业模板见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
+- Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
+- 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
+- Airflow 任务编排见[Airflow概述](/uhadoop/developer/airflow/overview)，DolphinScheduler 工作流见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- HDFS 文件和命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

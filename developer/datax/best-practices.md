@@ -1,22 +1,20 @@
-# DataX 与调度集成
+# DataX 最佳实践
 
-本文介绍在 Airflow 和 DolphinScheduler 中调度 DataX 作业，以及执行环境、权限和日志方面的配置。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
+本文介绍在 Airflow 和 DolphinScheduler 中调度 DataX 作业的方法，以及执行环境、权限和日志方面的建议。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
 
 ## 执行准备
 
 DataX 是命令行工具，调度系统通过命令行调用 `/home/hadoop/datax/bin/datax.py`。调度前确认以下事项。
 
 - 执行用户为 `hadoop`，或具有访问 `/home/hadoop/datax`、`/home/hadoop/conf` 和作业 JSON 文件的权限。
-- 作业 JSON 文件放在调度执行节点可读取的路径。Airflow 任务由 master1 上的 LocalExecutor 执行。DolphinScheduler 任务由 Core 节点上的 Worker 执行。
+- 作业 JSON 文件放在调度执行节点可读取的路径。Airflow 任务由 master1 上的 LocalExecutor 执行，DolphinScheduler 任务由 Core 节点上的 Worker 执行。
 - 涉及 HDFS 的 DataX 作业先进入 `/home/hadoop/conf` 再执行命令，使 Hadoop 配置文件位于 DataX 的 classpath 中。
 - HDFS 目标目录提前创建，并确认执行用户具有读写权限。
 - 作业配置使用绝对路径，避免依赖调度任务的工作目录。
 
 ## 在 Airflow 中调度 DataX
 
-Airflow 使用 `BashOperator` 执行 DataX 命令。DAG 文件放在 master1 的 `/home/hadoop/airflow/dags` 目录，文件所有者为 `hadoop`。DAG 的编写和部署方法见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)。
-
-### 编写 DAG
+Airflow 使用 `BashOperator` 执行 DataX 命令。DAG 文件放在 master1 的 `/home/hadoop/airflow/dags` 目录，文件所有者为 `hadoop`。DAG 的编写和部署方法见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
 
 以下 DAG 包含一个 `datax` 任务，任务执行 DataX 作业。将 `/path/to/job.json` 替换为实际作业文件路径。
 
@@ -40,8 +38,6 @@ with DAG(
 
 `schedule=None` 表示手动触发。需要按时间调度时，将 `schedule` 改为 cron 表达式或 `@daily` 等预设值，并设置 `catchup=False` 避免补跑历史调度。
 
-### 部署和运行
-
 将 DAG 文件保存到 `/home/hadoop/airflow/dags`，等待 Scheduler 解析。使用以下命令检查 DAG 和任务，并手动触发运行。
 
 ```bash
@@ -51,9 +47,7 @@ airflow dags unpause datax_job
 airflow dags trigger datax_job
 ```
 
-如果 DAG 已暂停，先执行 `airflow dags unpause datax_job` 恢复，再触发运行。
-
-执行任务的日志可以在 Airflow Web UI 中查看，服务日志和任务日志路径见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。Airflow 命令行环境设置见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)。
+如果 DAG 已暂停，先执行 `airflow dags unpause datax_job` 恢复，再触发运行。执行任务的日志可以在 Airflow Web UI 中查看，服务日志和任务日志路径见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。Airflow 命令行环境设置见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
 
 ## 在 DolphinScheduler 中调度 DataX
 
@@ -67,7 +61,7 @@ DolphinScheduler 调度 DataX 有两种方式。当前集群的 `conf/dolphinsch
 cd /home/hadoop/conf && python /home/hadoop/datax/bin/datax.py /path/to/job.json
 ```
 
-将 `/path/to/job.json` 替换为 Worker 节点可读取的作业文件路径。任务由 Core 节点上的 Worker 执行，执行用户需要能读取作业 JSON、Hadoop 配置文件和 DataX 安装目录。工作流创建和上线方法见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)。
+将 `/path/to/job.json` 替换为 Worker 节点可读取的作业文件路径。任务由 Core 节点上的 Worker 执行，执行用户需要能读取作业 JSON、Hadoop 配置文件和 DataX 安装目录。工作流创建和上线方法见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
 
 ### 配置 DataX 任务类型
 
@@ -78,7 +72,7 @@ export DATAX_LAUNCHER=/home/hadoop/datax/bin/datax.py
 export PYTHON_LAUNCHER=/usr/bin/python
 ```
 
-保存后重启 DolphinScheduler 的相关服务使环境变量生效，服务重启方法见[DolphinScheduler 运维管理](/uhadoop/developer/dolphinscheduler/operations)。重启后可以在工作流中使用 DataX 任务节点，参数按 DataX 插件配置填写。
+保存后重启 DolphinScheduler 的相关服务使环境变量生效，服务重启方法见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。重启后可以在工作流中使用 DataX 任务节点，参数按 DataX 插件配置填写。
 
 ## 日志与失败处理
 
@@ -90,8 +84,6 @@ DataX 自身日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/
 
 ## 编写调度作业的建议
 
-为调度任务编写 DataX 作业时，参考以下建议。
-
 - 使用绝对路径指定 DataX 脚本和作业 JSON。
 - 在命令中显式执行 `cd /home/hadoop/conf`，保证 HDFS 作业可以解析 `hdfs://Ucluster`。
 - 提前创建 HDFS 目录，并给执行用户授予读写权限。清理测试数据时使用明确路径。
@@ -102,10 +94,10 @@ DataX 自身日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/
 
 ## 相关页面
 
-以下页面提供 DataX 和调度系统的相关说明。
-
-- DataX 版本、安装路径和插件列表见[DataX 服务概览](/uhadoop/developer/datax/overview)。
-- 作业 JSON 结构和运行参数见[DataX 作业配置与执行](/uhadoop/developer/datax/job)。
-- Airflow 服务配置见[Airflow 服务概览](/uhadoop/developer/airflow/overview)，DAG 部署见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)，服务运维见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
-- DolphinScheduler 服务配置见[DolphinScheduler 服务概览](/uhadoop/developer/dolphinscheduler/overview)，工作流创建见[DolphinScheduler 工作流与任务](/uhadoop/developer/dolphinscheduler/workflow)，服务重启见[DolphinScheduler 运维管理](/uhadoop/developer/dolphinscheduler/operations)。
-- HDFS 命令见[HDFS 命令参考](/uhadoop/developer/hdfs/commands)，常见问题见[集群使用](/uhadoop/user/general)和[故障排查](/uhadoop/user/troubleshooting)。
+- 版本、安装路径、目录和插件列表见[DataX概述](/uhadoop/developer/datax/overview)。
+- 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
+- HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
+- 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
+- Airflow 配置见[Airflow概述](/uhadoop/developer/airflow/overview)，DAG 部署见[Airflow 基础使用](/uhadoop/developer/airflow/basic)，服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
+- DolphinScheduler 配置见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)，工作流创建见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)，服务重启见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+- HDFS 命令见[HDFS基础](/uhadoop/developer/hdfs/basic)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。
