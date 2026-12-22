@@ -1,4 +1,4 @@
-# Airflow 服务概览
+# Airflow概述
 
 Apache Airflow 是工作流编排和调度平台，通过 DAG 定义任务依赖和调度计划。UHadoop 集群在 master1 节点安装 Airflow 2.10.5，Webserver、Scheduler 和任务执行进程以 `hadoop` 用户运行。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
 
@@ -47,26 +47,18 @@ Airflow 的元数据保存在 master1 本地的 MySQL 数据库中，Airflow 通
 
 Web UI 地址为 `http://<master1>:8999`，其中 `<master1>` 为 master1 节点地址。访问前需要放通 master1 的 8999 端口或通过 EIP 访问，方法见[服务WebUI接入指南](/uhadoop/developer/webui)。访问根路径会跳转到登录页面。
 
-Webserver 使用 Flask-AppBuilder 数据库认证。系统中有管理员用户 `admin`，角色为 `Admin`。管理员密码在集群部署时设置，忘记密码时可以重置，方法见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
+Webserver 使用 Flask-AppBuilder 数据库认证。系统中有管理员用户 `admin`，角色为 `Admin`。管理员密码在集群部署时设置，忘记密码时可以重置，方法见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 
 Webserver 的健康检查地址为 `http://localhost:8999/health`。在 master1 上访问该地址返回 HTTP 200 表示 Webserver 正常。
 
-## 服务管理
-
-Webserver 和 Scheduler 由 `/etc/init.d/airflow-webserver` 和 `/etc/init.d/airflow-scheduler` 管理，服务进程以 `hadoop` 用户运行。服务状态查看和重启命令见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
-
-Webserver 使用 `8999` 端口启动。访问方式除 EIP 和防火墙外，也可以在集群内通过 `localhost:8999` 检查服务。
-
-## 编写第一个 DAG
-
-DAG 文件放在 master1 的 `/home/hadoop/airflow/dags` 目录下。Scheduler 会自动解析该目录中的 DAG 文件。DAG 示例、部署和测试方法见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)。
+Webserver 和 Scheduler 由 `/etc/init.d/airflow-webserver` 和 `/etc/init.d/airflow-scheduler` 管理，服务进程以 `hadoop` 用户运行。服务状态查看和重启命令见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 
 ## 相关页面
 
-以下页面提供 Airflow 的概览、开发和运维说明。
-
-- DAG 编写、部署和测试见[Airflow DAG 开发与部署](/uhadoop/developer/airflow/dag)。
-- 服务启停、日志、配置和用户管理见[Airflow 运维管理](/uhadoop/developer/airflow/operations)。
-- Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。
-- 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。
-- 使用 DataX 同步数据见[DataX 服务概览](/uhadoop/developer/datax/overview)和[DataX 与调度集成](/uhadoop/developer/datax/integration)。
+- DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+- 服务启停、日志、配置、用户管理和备份见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
+- DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
+- 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。
+- 使用 DataX 同步数据见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，DataX 作业见[DataX 基础使用](/uhadoop/developer/datax/basic)。
+- 使用 DolphinScheduler 编排任务见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群故障排查见[故障排查](/uhadoop/user/troubleshooting)。
