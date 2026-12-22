@@ -14,8 +14,7 @@ fs -ls / 或者hadoop fs -ls hdfs://Ucluster/访问
 
 ## 为什么HDFS实际可用空间比配置的小？
 
-core节点由于要启动node-manager 服务，会存一部分本地数据。所以，会用到额外的空间。core1节点会被zookeeper和
-jornal-node占用一部分空间。所以，会更少一点。标准是配置90%空间给HDFS。
+HDFS 不会固定按磁盘容量的 90% 分配空间。DataNode 的 `Configured Capacity` 等于 `dfs.datanode.data.dir` 所在磁盘容量减去 `dfs.datanode.du.reserved`。节点上的 `/data` 还存放 NodeManager 的本地目录、Core1 的 ZooKeeper 和 JournalNode 数据，文件系统本身也有保留空间，因此 `hdfs dfsadmin -report` 中的 `DFS Remaining` 会小于 `Configured Capacity`。可以在节点上用 `df -h /data`、`hdfs getconf -confKey dfs.datanode.du.reserved` 和 `hdfs dfsadmin -report` 确认实际值，详细说明见 [HDFS 常见问题](/uhadoop/developer/hdfs/faq)。
 
 ## 为什么/home/hadoop/etc/hadoop/slaves没有指定其他节点IP，只配置了localhost？
 

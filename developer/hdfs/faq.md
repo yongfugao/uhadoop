@@ -12,7 +12,16 @@ UHadoop 的 Master 配置为 HA，NameNode 有两个，同一时刻一个为 Act
 
 ## HDFS 实际可用空间为什么比配置的小
 
-Core 节点需要运行 NodeManager 服务，会占用一部分本地空间。Core1 节点还运行 ZooKeeper 和 JournalNode，会再占用一部分空间。标准是将配置的 90% 空间分配给 HDFS。
+HDFS 不会固定按磁盘容量的 90% 分配空间。DataNode 的 `Configured Capacity` 等于 `dfs.datanode.data.dir` 所在磁盘容量减去 `dfs.datanode.du.reserved`。以实际验证的集群为例，Core 节点的 `/data` 数据盘容量为 200G，`dfs.datanode.du.reserved` 在不同节点为 10 MiB 或 60 MiB，单节点 `Configured Capacity` 约为 196.6 GiB，接近磁盘总容量。
+
+节点上的 `/data` 还存放 NodeManager 的本地目录、Core1 的 ZooKeeper 和 JournalNode 数据，文件系统本身也有保留空间，因此 `hdfs dfsadmin -report` 中的 `DFS Remaining` 会小于 `Configured Capacity`。可以在节点上执行以下命令确认实际值：
+
+```bash
+df -h /data
+hdfs getconf -confKey dfs.datanode.data.dir
+hdfs getconf -confKey dfs.datanode.du.reserved
+hdfs dfsadmin -report
+```
 
 ## 回收站占用大量空间且文件未正常清理，如何清理
 
