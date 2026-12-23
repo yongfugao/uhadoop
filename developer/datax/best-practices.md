@@ -94,7 +94,7 @@ DataX 自身日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/
 
 ## 相关页面
 
-- 版本、安装路径、目录和插件列表见[DataX概述](/uhadoop/developer/datax/overview)。
+- 版本、运行环境和插件见[DataX概述](/uhadoop/developer/datax/overview)。
 - 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
 - HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。

@@ -85,7 +85,7 @@ SELECT * FROM logs;
 
 ## 相关页面
 
-- [Hive概述](/uhadoop/developer/hive/overview)介绍组件架构、端口和配置路径。
+- [Hive概述](/uhadoop/developer/hive/overview)介绍组件结构和执行引擎。
 - [Hive 基础使用](/uhadoop/developer/hive/basic)介绍连接方式、SQL 操作和执行引擎切换。
 - [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍服务重启、参数配置和调优。
 - [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表和引擎实践建议。

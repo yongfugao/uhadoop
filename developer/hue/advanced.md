@@ -29,11 +29,11 @@ Spark Notebook 通过 master1 上的 Livy 服务提交作业，Livy 端口为 89
 service hue restart
 ```
 
-Hue 配置文件为 `/home/hadoop/hue/desktop/conf/hue.ini`，日志目录为 `/var/log/hue`。修改 `hue.ini` 后重启 Hue 服务使配置生效。`http_port`、HDFS HttpFS、`fs_defaultfs`、HiveServer2、`hive_conf_dir`、YARN ResourceManager 和 JobHistory 等配置项的值见[Hue 使用说明](/uhadoop/developer/hue/overview)。
+Hue 配置文件为 `/home/hadoop/hue/desktop/conf/hue.ini`，日志目录为 `/var/log/hue`。修改 `hue.ini` 后重启 Hue 服务使配置生效。常用配置值如下。`http_port=8888`；HDFS HttpFS 为 `http://uhadoop-******-master1:14000/webhdfs/v1`；HiveServer2 为 `uhadoop-******-master2:10000`；YARN ResourceManager 使用 master1、master2 的 23188 端口；JobHistory 为 `http://uhadoop-******-master2:19888`；Livy 为 master1 的 8998 端口。
 
 ## 相关页面
 
-- 部署访问、配置路径和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
+- 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
 - 登录、文件浏览、Hive SQL、Spark Notebook 和用户管理见[Hue 基础使用](/uhadoop/developer/hue/basic)。
 - 日常使用建议见[Hue 最佳实践](/uhadoop/developer/hue/best-practices)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。

@@ -25,7 +25,7 @@
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
+- 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
 - DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
 - 服务管理、日志和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。

@@ -92,7 +92,7 @@ Hue 的 Hive 编辑器通过 HiveServer2 执行 SQL 查询。连接、执行查�
 
 ## 相关页面
 
-- [Hive概述](/uhadoop/developer/hive/overview)介绍组件架构、端口和配置路径。
+- [Hive概述](/uhadoop/developer/hive/overview)介绍组件结构和执行引擎。
 - [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍服务重启、参数配置和调优。
 - [Hive 开发指南](/uhadoop/developer/hive/develop)介绍 UDF 和 RegexSerDe 开发。
 - [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表和引擎实践建议。

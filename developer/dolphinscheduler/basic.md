@@ -41,7 +41,7 @@ Shell 任务调用 DataX 和 Spark 作业的示例见[DolphinScheduler 高阶使
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
 - Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
 - 排查问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。

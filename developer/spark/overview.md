@@ -1,48 +1,22 @@
 # Spark概述
 
-Spark 是 UHadoop 集群中的分布式计算组件，用于批处理、交互式查询和 SQL 分析。UHadoop 集群部署 Spark 3.5.3，使用 Scala 2.12.18 和 Java 8。Spark 运行在 YARN 上。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点主机名，`******` 为实际集群标识。
+Spark 是 UHadoop 集群中的分布式计算组件，用于批处理、交互式查询、SQL 分析和流处理。UHadoop 集群部署 Spark 3.5.3，使用 Scala 2.12.18 和 Java 8，安装目录为 `/home/hadoop/spark`。
 
-## 运行方式与部署
+## 架构与运行方式
 
-Spark 安装目录为 `/home/hadoop/spark`。相关命令以 `hadoop` 用户在 Master 或 Client 节点执行。集群访问方式见[集群访问](/uhadoop/developer/access)，Client 节点说明见[客户端管理](/uhadoop/guide/client/index)。
+Spark 采用 Spark on YARN 方式运行，`spark-defaults.conf` 中默认配置 `spark.master=yarn`。集群不提供 Spark Standalone 模式。作业由 Driver、Executor 和 ApplicationMaster 组成，Driver 负责作业调度，Executor 执行任务，YARN 负责资源分配。
 
-`spark-defaults.conf` 中默认配置 `spark.master yarn`，Spark 作业提交到 YARN，由 YARN 分配资源并运行 Driver 和 Executor。集群不提供 Spark Standalone 模式。YARN 角色和资源说明见[YARN概述](/uhadoop/developer/yarn/overview)和[YARN资源配置](/uhadoop/developer/yarn/resources)。
+集群提供 `spark-submit`、`spark-shell`、`pyspark` 和 `spark-sql` 命令。Spark HistoryServer 部署在 master2 的 18080 端口，用于查看作业历史；Livy 部署在 master1 的 8998 端口，供 Hue 的 Spark Notebook 使用。完整端口见[端口配置](/uhadoop/port)。
 
-集群提供 `spark-submit`、`spark-shell`、`pyspark` 和 `spark-sql` 命令。执行 `spark-submit --version` 可以查看 Spark 版本信息。`spark-defaults.conf` 中已配置动态资源分配和自适应执行参数，提交作业时传入的资源参数会覆盖对应的默认值。完整配置说明见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
+Spark 配置目录中已包含 Hive 的 `hive-site.xml`，可以直接读取 Hive 元数据并查询 Hive 表。Hive 说明见[Hive概述](/uhadoop/developer/hive/overview)。
 
-## 服务与端口
+## 使用场景
 
-Spark 相关服务和默认端口如下。完整端口列表见[端口配置](/uhadoop/port)。
-
-| 服务 | 部署节点 | 默认端口 | 说明 |
-| --- | --- | --- | --- |
-| Spark HistoryServer | master2 | 18080 | Spark 作业历史页面和 REST API |
-| Livy | master1 | 8998 | Hue Spark Notebook 使用的 Livy 服务 |
-
-HistoryServer 读取事件日志目录 `hdfs://Ucluster/var/log/spark` 中的事件日志，展示作业历史和日志。通过 master2 的 18080 端口访问 HistoryServer Web UI，访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。HistoryServer 的 API 地址为 `http://uhadoop-******-master2:18080/api/v1/applications`。
-
-Livy 版本为 0.8.0，安装目录为 `/home/hadoop/livy`，服务脚本名为 `livyserver`。Hue 的 Spark Notebook 通过 Livy 提交 Spark 作业，使用方法见[Hue 基础使用](/uhadoop/developer/hue/basic)。
-
-## 配置与路径
-
-| 项目 | 路径 | 说明 |
-| --- | --- | --- |
-| 安装目录 | `/home/hadoop/spark` | Spark 3.5.3 安装目录 |
-| 配置文件 | `/home/hadoop/spark/conf/spark-defaults.conf` | Spark 默认配置 |
-| Hive 配置 | `/home/hadoop/spark/conf/hive-site.xml` | 用于访问 Hive 元数据 |
-| 示例程序 | `/home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar` | Scala 和 Java 示例 |
-| Python 示例 | `/home/hadoop/spark/examples/src/main/python/pi.py` | PySpark 示例程序 |
-| 示例资源 | `/home/hadoop/spark/examples/src/main/resources/` | 示例数据文件目录 |
-| 事件日志 | `hdfs://Ucluster/var/log/spark` | HistoryServer 读取的日志目录 |
-| HistoryServer 脚本 | `/home/hadoop/spark/sbin/start-history-server.sh` | 启动 HistoryServer |
-| ThriftServer 脚本 | `/home/hadoop/spark/sbin/start-thriftserver.sh` | 启动 Spark ThriftServer |
-| Livy 目录 | `/home/hadoop/livy` | Livy 0.8.0 安装目录 |
-
-## 与 Hive 和 Hue 的集成
-
-Spark 的配置目录中已包含 `hive-site.xml`，Spark 可以直接读取 Hive 元数据。`spark-sql` 可以列出 Hive 数据库并查询 Hive 表，使用方法见[Spark 开发指南](/uhadoop/developer/spark/develop)。Hive 组件说明见[Hive概述](/uhadoop/developer/hive/overview)。
-
-Hue 的 Spark Notebook 通过 master1 上的 Livy 服务提交 Spark 作业。如果 Hue 页面提示 Livy 服务未运行，排查方法见[Hue 常见问题](/uhadoop/developer/hue/faq)。
+- 批处理：使用 Spark Core、Spark SQL 处理 HDFS、Hive 等数据源的大规模数据。
+- SQL 分析：使用 `spark-sql` 或 SparkSession 执行结构化数据查询，也可以访问 Hive 表。
+- 交互式开发：使用 `spark-shell` 或 `pyspark` 进行交互式调试。
+- 流处理：使用 Structured Streaming 处理流式数据。
+- 机器学习：使用 MLlib 进行模型训练和预测。
 
 ## 相关页面
 

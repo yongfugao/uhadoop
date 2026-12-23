@@ -73,7 +73,7 @@ done
 
 ## 相关页面
 
-- 部署访问、配置路径和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
+- 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
 - 登录、文件浏览、Hive SQL、Spark Notebook 和用户管理见[Hue 基础使用](/uhadoop/developer/hue/basic)。
 - Oozie 工作流、Livy 集成和服务运维见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
 - 日常使用建议见[Hue 最佳实践](/uhadoop/developer/hue/best-practices)。

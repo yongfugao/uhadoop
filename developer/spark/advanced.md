@@ -69,7 +69,7 @@ Livy 0.8.0 安装目录为 `/home/hadoop/livy`，运行在 master1 的 8998 端�
 
 ## 相关页面
 
-- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、端口和配置路径。
+- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。
 - [Spark 基础使用](/uhadoop/developer/spark/basic)介绍作业提交、交互式环境和日志查看。
 - [Spark 开发指南](/uhadoop/developer/spark/develop)介绍 SparkSession、Hive 访问和应用打包。
 - [Spark 最佳实践](/uhadoop/developer/spark/best-practices)介绍资源规划、日志清理和排查要点。

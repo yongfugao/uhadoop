@@ -93,7 +93,7 @@ airflow dags trigger hello_dag
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
+- 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
 - 服务管理、日志查看和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
 - 排查问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。

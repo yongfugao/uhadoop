@@ -58,7 +58,7 @@ FIFO 和 Capacity Scheduler 的规整化因子等于最小可申请资源量，�
 
 ## 相关页面
 
-- [YARN概述](/uhadoop/developer/yarn/overview)介绍角色、端口和作业查看。
+- [YARN概述](/uhadoop/developer/yarn/overview)介绍基本概念和常用操作。
 - [YARN资源配置](/uhadoop/developer/yarn/resources)介绍资源分配、规整化和参数修改。
 - [YARN队列管理](/uhadoop/developer/yarn/queues)介绍队列创建、修改和删除。
 - [YARN调度器](/uhadoop/developer/yarn/scheduler)介绍调度器类型和规整化因子。

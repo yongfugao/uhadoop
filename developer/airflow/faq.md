@@ -31,14 +31,14 @@ airflow dags list-import-errors
 
 - 检查任务的 `bash_command` 或 Python 代码是否正确，命令中的路径是否存在。
 - 检查任务执行用户和文件权限。Airflow 服务以 `hadoop` 用户运行，LocalExecutor 在 master1 上执行任务。
-- 检查外部命令依赖的集群服务状态。提交到 YARN 的作业见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 状态见[HDFS概述](/uhadoop/developer/hdfs/overview)。
+- 检查外部命令依赖的集群服务状态。提交到 YARN 的作业见[YARN概述](/uhadoop/developer/yarn/overview)，HDFS 状态见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。
 - 检查 master1 的内存和 CPU 资源是否充足。任务在 master1 本地执行，资源不足会导致任务失败或等待。
 
 使用 BashOperator 调用 DataX 时，确认命令先进入 `/home/hadoop/conf`，并确认执行用户可以读取作业 JSON 和 Hadoop 配置文件。示例见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，作业排查见[DataX 常见问题](/uhadoop/developer/datax/faq)。
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
+- 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
 - DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
 - 服务管理、日志、配置和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。

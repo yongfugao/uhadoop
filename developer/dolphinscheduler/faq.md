@@ -33,14 +33,14 @@ sh /home/dolphinscheduler/dolphinscheduler/bin/dolphinscheduler-daemon.sh status
 
 - 确认任务执行用户或租户具有读取作业文件、资源文件和 Hadoop 配置文件的权限。
 - 确认任务执行用户具有目标 HDFS 目录或数据库的读写权限。
-- 检查 Spark、Hive 等任务依赖的集群服务状态。YARN 应用可以在[YARN概述](/uhadoop/developer/yarn/overview)中查看，HDFS 状态见[HDFS概述](/uhadoop/developer/hdfs/overview)。
+- 检查 Spark、Hive 等任务依赖的集群服务状态。YARN 应用可以在[YARN概述](/uhadoop/developer/yarn/overview)中查看，HDFS 状态见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。
 - 检查 Worker 日志中是否有资源不足或任务启动失败的错误。
 
 DataX 作业失败时，检查 Shell 命令是否在 `/home/hadoop/conf` 目录执行，以及作业 JSON 和目标目录权限。排查方法见[DataX 基础使用](/uhadoop/developer/datax/basic)和[DataX 常见问题](/uhadoop/developer/datax/faq)。
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
 - 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
 - Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。

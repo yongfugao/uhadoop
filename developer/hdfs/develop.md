@@ -160,7 +160,7 @@ curl -i -X DELETE "http://uhadoop-******-master1:14000/webhdfs/v1/tmp/httpfs_uha
 
 ## 相关页面
 
-- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
+- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍架构和基本概念。
 - [HDFS 基础使用](/uhadoop/developer/hdfs/basic)介绍常用文件命令。
 - [HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)介绍服务重启、数据均衡、DFSAdmin 命令和副本管理。
 - [HDFS 最佳实践](/uhadoop/developer/hdfs/best-practices)介绍回收站和读写注意事项。

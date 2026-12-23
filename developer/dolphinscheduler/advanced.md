@@ -60,7 +60,7 @@ sh /home/dolphinscheduler/dolphinscheduler/bin/dolphinscheduler-daemon.sh start 
 
 日志目录为 `/var/log/dolphinscheduler`，该路径软链接到 `/data/.log/dolphinscheduler`。API Server、Master Server、Worker 和 Alert Server 的日志写入该目录。服务启动失败、任务调度异常或任务执行失败时，查看对应角色的日志。任务级别的日志也可以在 Web UI 的任务实例中查看。
 
-配置文件位于 `/home/dolphinscheduler/dolphinscheduler` 下的 `conf/` 和各角色目录中，包括 `conf/common.properties`、`conf/dolphinscheduler_env.sh`、`api-server/conf/application.yaml` 以及各角色目录下的 `conf/`。主要文件和默认值见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+配置文件位于安装目录 `/home/dolphinscheduler/dolphinscheduler` 下的 `conf/` 和各角色目录中，包括 `conf/common.properties`、`conf/dolphinscheduler_env.sh`、`api-server/conf/application.yaml` 以及各角色目录下的 `conf/`。`common.properties` 中 `resource.storage.upload.base.path=/dolphinscheduler`，`data.basedir.path=/data/dolphinscheduler`；`dolphinscheduler_env.sh` 设置 `JAVA_HOME`、Hadoop、Spark、Hive 和 Python 等环境路径。数据目录为 `/data/dolphinscheduler`。
 
 修改配置文件后，重启对应角色的服务使配置生效。修改 `dolphinscheduler_env.sh` 后需要重启使用该环境的服务。`dolphinscheduler_env.sh` 包含数据库连接信息，查看和修改时注意文件权限，不要将账号密码写入文档或提交到代码仓库。
 
@@ -89,7 +89,7 @@ DolphinScheduler 的元数据保存在 master1 的 MySQL 数据库 `dolphinsched
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
 - 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。

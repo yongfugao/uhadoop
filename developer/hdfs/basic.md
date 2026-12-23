@@ -61,7 +61,7 @@ hadoop fs -rm -skipTrash -r /tmp/demo
 
 ## 相关页面
 
-- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
+- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍架构和基本概念。
 - [HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)介绍服务重启、状态检查和副本调整。
 - [HDFS 开发指南](/uhadoop/developer/hdfs/develop)介绍 WebHDFS、HttpFS 和 Java 客户端访问。
 - [HDFS 最佳实践](/uhadoop/developer/hdfs/best-practices)介绍数据均衡、回收站和读写注意事项。

@@ -34,7 +34,17 @@ airflow dags list-import-errors
 
 ## 配置与端口
 
-配置文件位于 `/home/hadoop/airflow` 目录，主要包括 `airflow.cfg` 和 `webserver_config.py`。`airflow.cfg` 是主配置，包含 DAG 目录、日志目录、执行器、时区和元数据库配置，主要配置值见[Airflow概述](/uhadoop/developer/airflow/overview)。`webserver_config.py` 是 Webserver 认证配置，使用 Flask-AppBuilder 数据库认证。
+配置文件位于 `/home/hadoop/airflow` 目录，主要包括 `airflow.cfg` 和 `webserver_config.py`。`airflow.cfg` 是主配置，包含 DAG 目录、日志目录、执行器、时区和元数据库配置。`webserver_config.py` 是 Webserver 认证配置，使用 Flask-AppBuilder 数据库认证。
+
+`airflow.cfg` 中的主要配置如下。
+
+| 配置项 | 当前值 |
+| --- | --- |
+| `dags_folder` | `/home/hadoop/airflow/dags` |
+| `base_log_folder` | `/var/log/airflow` |
+| `executor` | `LocalExecutor` |
+| `default_timezone` | `Asia/Shanghai` |
+| `load_examples` | `False` |
 
 Airflow 的元数据保存在 master1 本地的 MySQL 数据库中。`airflow.cfg` 包含数据库连接配置，查看和修改时注意文件权限，不要将连接信息写入文档或提交到代码仓库。
 
@@ -65,7 +75,7 @@ Airflow 的元数据保存在 master1 本地的 MySQL 数据库中，包含 DAG 
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
+- 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
 - DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
 - DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
 - 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。

@@ -86,7 +86,7 @@ spark-submit --master yarn --deploy-mode client --py-files dependencies.zip,othe
 
 ## 相关页面
 
-- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、端口和配置路径。
+- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。
 - [Spark 基础使用](/uhadoop/developer/spark/basic)介绍作业提交、交互式环境和日志查看。
 - [Spark 高阶使用](/uhadoop/developer/spark/advanced)介绍 HistoryServer、配置项和 ThriftServer。
 - [Spark 最佳实践](/uhadoop/developer/spark/best-practices)介绍资源规划、日志清理和排查要点。

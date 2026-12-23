@@ -6,7 +6,7 @@
 
 集群默认的 Driver 内存为 `8g`，每个 Executor 内存为 `4g`，每个 Executor 使用 `4` 个核，适合资源充足的正式集群。提交作业时根据数据量和队列资源调整参数，测试任务可以参考[Spark 基础使用](/uhadoop/developer/spark/basic)中的 Pi 示例配置。
 
-集群配置了动态资源分配和外部 Shuffle 服务，动态资源分配的 Executor 数量范围为 1 到 200，Shuffle 服务端口为 `7337`。调整 Executor 资源时同时考虑动态资源分配的最小和最大范围，以及 YARN 队列的可用资源。YARN 资源说明见[YARN概述](/uhadoop/developer/yarn/overview)和[YARN资源配置](/uhadoop/developer/yarn/resources)。
+集群配置了动态资源分配和外部 Shuffle 服务，动态资源分配的 Executor 数量范围为 1 到 200，Shuffle 服务端口为 `7337`。调整 Executor 资源时同时考虑动态资源分配的最小和最大范围，以及 YARN 队列的可用资源。YARN 资源和队列说明见[YARN资源配置](/uhadoop/developer/yarn/resources)和[YARN队列管理](/uhadoop/developer/yarn/queues)。
 
 `spark-defaults.conf` 中还包含自适应执行相关参数，具体值以文件内容为准。`spark-submit` 传入的资源参数会覆盖对应的默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源，避免申请不到资源或影响其他作业。完整默认值见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
 
@@ -28,7 +28,7 @@ HDFS 中 `/var/log/spark` 占用空间较大时，清理方法见[集群使用](
 
 ## 相关页面
 
-- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、端口和配置路径。
+- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。
 - [Spark 基础使用](/uhadoop/developer/spark/basic)介绍作业提交、交互式环境和日志查看。
 - [Spark 开发指南](/uhadoop/developer/spark/develop)介绍 SparkSession、Hive 访问和应用打包。
 - [Spark 高阶使用](/uhadoop/developer/spark/advanced)介绍 HistoryServer、配置项和 ThriftServer。

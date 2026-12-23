@@ -23,7 +23,7 @@ HDFS 目录和权限问题见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)�
 
 ## 相关页面
 
-- 版本、安装路径、目录和插件列表见[DataX概述](/uhadoop/developer/datax/overview)。
+- 版本、运行环境和插件见[DataX概述](/uhadoop/developer/datax/overview)。
 - 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
 - HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。

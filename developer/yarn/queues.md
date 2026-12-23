@@ -14,7 +14,7 @@ YARN 队列在控制台管理，入口见[Yarn 队列管理](/uhadoop/guide/queu
 
 ## 相关页面
 
-- [YARN概述](/uhadoop/developer/yarn/overview)介绍角色、端口和作业查看。
+- [YARN概述](/uhadoop/developer/yarn/overview)介绍基本概念和常用操作。
 - [YARN资源配置](/uhadoop/developer/yarn/resources)介绍资源分配、规整化和参数修改。
 - [YARN调度器](/uhadoop/developer/yarn/scheduler)介绍调度器类型和规整化因子。
 - [YARN高可用特性使用指南](/uhadoop/developer/yarn/ha)介绍 ResourceManager HA 和服务重启。

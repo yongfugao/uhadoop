@@ -81,7 +81,7 @@ Spark HistoryServer 部署在 master2 的 18080 端口，可以查看已结束�
 
 ## 相关页面
 
-- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、端口和配置路径。
+- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。
 - [Spark 开发指南](/uhadoop/developer/spark/develop)介绍 SparkSession、Hive 访问和应用打包。
 - [Spark 高阶使用](/uhadoop/developer/spark/advanced)介绍 HistoryServer、配置项和 ThriftServer。
 - [Spark 最佳实践](/uhadoop/developer/spark/best-practices)介绍资源规划、日志清理和排查要点。

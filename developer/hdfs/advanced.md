@@ -125,7 +125,7 @@ uhadoop-******-master2:8020 standby
 
 ## 相关页面
 
-- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
+- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍架构和基本概念。
 - [HDFS 基础使用](/uhadoop/developer/hdfs/basic)介绍常用文件命令和 Web UI 入口。
 - [HDFS 开发指南](/uhadoop/developer/hdfs/develop)介绍 WebHDFS、HttpFS 和 Java 客户端访问。
 - [HDFS 最佳实践](/uhadoop/developer/hdfs/best-practices)介绍回收站和读写注意事项。

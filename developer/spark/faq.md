@@ -64,7 +64,7 @@ su -s /bin/bash hadoop -c 'hdfs dfs -chmod 777 hdfs://Ucluster/var/log/spark'
 
 ## 相关页面
 
-- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、端口和配置路径。
+- [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。
 - [Spark 基础使用](/uhadoop/developer/spark/basic)介绍作业提交、交互式环境和日志查看。
 - [Spark 开发指南](/uhadoop/developer/spark/develop)介绍 SparkSession、Hive 访问和应用打包。
 - [Spark 高阶使用](/uhadoop/developer/spark/advanced)介绍 HistoryServer、配置项和 ThriftServer。

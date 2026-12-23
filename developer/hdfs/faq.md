@@ -53,7 +53,7 @@ HDFS 支持多个客户端并发读取，也支持一个客户端写入时其他
 
 ## 相关页面
 
-- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
+- [HDFS概述](/uhadoop/developer/hdfs/overview)介绍架构和基本概念。
 - [HDFS 基础使用](/uhadoop/developer/hdfs/basic)介绍常用文件命令。
 - [HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)介绍服务重启、数据均衡、DFSAdmin 命令和副本管理。
 - [HDFS 开发指南](/uhadoop/developer/hdfs/develop)介绍 WebHDFS、HttpFS 和 Java 客户端访问。

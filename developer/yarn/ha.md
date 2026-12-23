@@ -10,7 +10,7 @@ ResourceManager 部署在 master1 和 master2 上，组成高可用集群。同�
 
 ## 客户端自动切换
 
-YARN 客户端会在 rm1 和 rm2 之间自动切换，不需要在提交任务时写死 Active Master 地址。客户端提交作业的方式见[YARN概述](/uhadoop/developer/yarn/overview)。
+YARN 客户端会在 rm1 和 rm2 之间自动切换，不需要在提交任务时写死 Active Master 地址。应用查看方式见[YARN概述](/uhadoop/developer/yarn/overview)。
 
 ## 重启 YARN 服务
 
@@ -31,7 +31,7 @@ Core 和 Task 节点的规格调整、添加、删除通过控制台节点操作
 
 ## 相关页面
 
-- [YARN概述](/uhadoop/developer/yarn/overview)介绍角色、端口和作业查看。
+- [YARN概述](/uhadoop/developer/yarn/overview)介绍基本概念和常用操作。
 - [YARN资源配置](/uhadoop/developer/yarn/resources)介绍资源分配、规整化和参数修改。
 - [YARN队列管理](/uhadoop/developer/yarn/queues)介绍队列创建、修改和删除。
 - [YARN调度器](/uhadoop/developer/yarn/scheduler)介绍调度器类型和规整化因子。

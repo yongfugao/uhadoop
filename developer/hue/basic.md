@@ -36,10 +36,10 @@ Hue 使用 `useradmin` 应用管理用户和组。管理员登录后进入管理
 
 ## 相关页面
 
-- 部署访问、配置路径和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
+- 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
 - Oozie 工作流、Livy 集成和服务运维见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
 - 日常使用建议见[Hue 最佳实践](/uhadoop/developer/hue/best-practices)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。
 - Hive 连接和 SQL 见[Hive 基础使用](/uhadoop/developer/hive/basic)，Spark 交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
-- HDFS 文件和命令见[HDFS概述](/uhadoop/developer/hdfs/overview)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
+- HDFS 文件和命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 作业查看见[YARN概述](/uhadoop/developer/yarn/overview)。
 - 访问方式和端口见[服务WebUI接入指南](/uhadoop/developer/webui)和[端口配置](/uhadoop/port)。

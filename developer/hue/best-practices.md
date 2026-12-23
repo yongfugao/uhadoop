@@ -24,7 +24,7 @@ Hive 编辑器依赖 master2 上的 HiveServer2。执行 SQL 前在编辑器中�
 
 ## 相关页面
 
-- 部署访问、配置路径和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
+- 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
 - 登录、文件浏览、Hive SQL、Spark Notebook 和用户管理见[Hue 基础使用](/uhadoop/developer/hue/basic)。
 - Oozie 工作流、Livy 集成和服务运维见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
 - 常见问题见[Hue 常见问题](/uhadoop/developer/hue/faq)和 [Hue FAQ](/uhadoop/user/hue)。

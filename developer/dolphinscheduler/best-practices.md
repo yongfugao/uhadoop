@@ -30,7 +30,7 @@
 
 ## 相关页面
 
-- 服务角色、安装路径、配置和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
+- 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
 - 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
 - Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
