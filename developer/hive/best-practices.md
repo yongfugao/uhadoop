@@ -96,11 +96,14 @@ CREATE TABLE iceberg_table (
   id INT,
   name STRING
 )
+PARTITIONED BY (dt STRING)
 STORED BY 'org.apache.iceberg.mr.hive.HiveIcebergStorageHandler';
 
-INSERT INTO iceberg_table VALUES (1, 'a');
+INSERT INTO iceberg_table VALUES (1, 'a', '2026-12-23');
 
-SELECT * FROM iceberg_table;
+SELECT id, name, dt
+FROM iceberg_table
+WHERE dt = '2026-12-23';
 ```
 
 - Hive 创建的 Iceberg 表使用 Hive Metastore 作为 Catalog。数据更新、分区管理和表结构变更优先在 Spark 或 Flink 中执行。
