@@ -1,6 +1,6 @@
 # DataX 基础使用
 
-本文介绍 DataX 202303 的作业 JSON 结构、运行方法和结果查看。DataX 以 `hadoop` 用户执行，主程序为 `/home/hadoop/datax/bin/datax.py`。
+本文介绍 DataX 的作业 JSON 结构、运行方法和结果查看。DataX 以 `hadoop` 用户执行，主程序为 `/home/hadoop/datax/bin/datax.py`。
 
 ## 作业 JSON 结构
 

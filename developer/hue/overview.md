@@ -1,6 +1,6 @@
 # Hue 使用说明
 
-Hue 是 UHadoop 集群的 Web 用户界面，提供 Hive SQL 查询、HDFS 文件浏览、Spark Notebook、工作流配置和作业查看等功能。集群部署 Hue 4.11.0，服务进程以 `hadoop` 用户在 master1 上运行。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点主机名，`******` 为实际集群标识。
+Hue 是 UHadoop 集群的 Web 用户界面，提供 Hive SQL 查询、HDFS 文件浏览、Spark Notebook、工作流配置和作业查看等功能。服务进程以 `hadoop` 用户在 master1 上运行。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点主机名，`******` 为实际集群标识。
 
 ## 访问与登录
 

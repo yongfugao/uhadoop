@@ -1,6 +1,6 @@
 # DataX 高阶使用
 
-本文介绍 DataX 202303 写入 HDFS 的示例、MySQL 到 HDFS 的作业模板和执行参数。涉及 HDFS 的作业需要从 `/home/hadoop/conf` 目录执行。
+本文介绍 DataX 写入 HDFS 的示例、MySQL 到 HDFS 的作业模板和执行参数。涉及 HDFS 的作业需要从 `/home/hadoop/conf` 目录执行。
 
 ## 写入 HDFS 示例
 

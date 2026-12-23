@@ -7,7 +7,7 @@
 如果 `spark-sql` 不能访问 Hive 表，依次检查以下操作是否在 UHadoop 集群和 Spark 客户端上完成。
 
 - 将 `/home/hadoop/hive/conf/hive-site.xml` 和 `/home/hadoop/hbase/conf/hbase-site.xml` 复制到 `/home/hadoop/spark/conf/`。
-- 将 `/home/hadoop/hive/lib/hive-serde-*-cdh*.jar` 复制到 `/home/hadoop/spark/lib/`。
+- 将 `/home/hadoop/hive/lib/hive-serde-*.jar` 复制到 `/home/hadoop/spark/lib/`。
 - 在 `/home/hadoop/spark/conf/spark-env.sh` 中增加以下配置。
 
 ```bash
@@ -26,7 +26,7 @@ export SPARK_CLASSPATH=$SPARK_CLASSPATH:/home/hadoop/share/hadoop/common/:/home/
 Exception in thread "main" java.sql.SQLException: No suitable driver found for jdbc:mysql://
 ```
 
-集群使用的 MySQL 驱动是 5.1.17 版本，文件位于 `/home/hadoop/hive/lib/mysql-connector-java-5.1.17.jar`。如果连接的数据库版本更高，下载与数据库版本匹配的 MySQL Connector/J 包替换旧驱动，或通过 `spark-submit` 的 `--jars` 参数传入新版本驱动 jar。其他数据库类似，使用对应的驱动包。
+集群提供的 MySQL 驱动位于 `/home/hadoop/hive/lib/mysql-connector-*.jar`。如果连接的数据库版本不匹配，下载与数据库版本匹配的 MySQL Connector/J 包替换旧驱动，或通过 `spark-submit` 的 `--jars` 参数传入新版本驱动 jar。其他数据库类似，使用对应的驱动包。
 
 ## 如何查看 Spark 运行任务的日志
 
@@ -60,7 +60,7 @@ su -s /bin/bash hadoop -c 'hdfs dfs -chmod 777 hdfs://Ucluster/var/log/spark'
 
 在 master2 节点以 `hadoop` 用户执行 `/home/hadoop/spark/sbin/start-history-server.sh` 启动 HistoryServer。
 
-当前版本集群默认已部署 HistoryServer，访问方式和配置见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。Hue 中 Livy 相关问题见[Hue 常见问题](/uhadoop/developer/hue/faq)。
+已配置 HistoryServer 的集群可以直接查看任务日志，访问方式和配置见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。Hue 中 Livy 相关问题见[Hue 常见问题](/uhadoop/developer/hue/faq)。
 
 ## 相关页面
 

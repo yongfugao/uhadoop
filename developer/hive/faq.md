@@ -4,7 +4,7 @@
 
 ## 执行 SQL 慢，是否支持 Hive on Spark
 
-当前版本 UHadoop 的 Hive 支持 Hive on Spark。可以在 Hive 会话中执行以下语句切换执行引擎。
+支持 Hive on Spark 的集群可以在 Hive 会话中执行以下语句切换执行引擎。
 
 ```sql
 SET hive.execution.engine=spark;

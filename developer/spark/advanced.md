@@ -65,7 +65,7 @@ beeline -u 'jdbc:hive2://uhadoop-******-master1:10016/default'
 
 ## Livy 与 Hue Notebook
 
-Livy 0.8.0 安装目录为 `/home/hadoop/livy`，运行在 master1 的 8998 端口，服务脚本为 `livyserver`。Hue 的 Spark Notebook 通过 Livy 提交 Spark 作业。Livy 的开启、重启和异常进程处理见[Hue 常见问题](/uhadoop/developer/hue/faq)，Hue 相关操作见[Hue 基础使用](/uhadoop/developer/hue/basic)。
+Livy 安装目录为 `/home/hadoop/livy`，运行在 master1 的 8998 端口，服务脚本为 `livyserver`。Hue 的 Spark Notebook 通过 Livy 提交 Spark 作业。Livy 的开启、重启和异常进程处理见[Hue 常见问题](/uhadoop/developer/hue/faq)，Hue 相关操作见[Hue 基础使用](/uhadoop/developer/hue/basic)。
 
 ## 相关页面
 

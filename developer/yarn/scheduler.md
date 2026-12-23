@@ -4,7 +4,7 @@ YARN 调度器决定应用程序如何获取队列和容器资源，资源规整
 
 ## 默认调度器
 
-当前版本 UHadoop 集群默认使用 Fair Scheduler，实际以 `yarn-site.xml` 中的 `yarn.resourcemanager.scheduler.class` 为准。
+UHadoop 集群默认使用 Fair Scheduler，实际以 `yarn-site.xml` 中的 `yarn.resourcemanager.scheduler.class` 为准。
 
 ## 规整化因子
 

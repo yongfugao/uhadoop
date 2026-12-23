@@ -1,6 +1,6 @@
 # Spark概述
 
-Spark 是 UHadoop 集群中的分布式计算组件，用于批处理、交互式查询、SQL 分析和流处理。UHadoop 集群部署 Spark 3.5.3，使用 Scala 2.12.18 和 Java 8，安装目录为 `/home/hadoop/spark`。
+Spark 是 UHadoop 集群中的分布式计算组件，用于批处理、交互式查询、SQL 分析和流处理。安装目录为 `/home/hadoop/spark`。
 
 ## 架构与运行方式
 

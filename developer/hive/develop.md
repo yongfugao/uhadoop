@@ -1,6 +1,6 @@
 # Hive 开发指南
 
-本文介绍 Hive 的 UDF 开发和 RegexSerDe 正则解析。示例按集群的 Hive 3.1.3 和 Hadoop 3.3.4 编写，命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+本文介绍 Hive 的 UDF 开发和 RegexSerDe 正则解析。命令以 `hadoop` 用户在 Master 或 Client 节点执行。
 
 ## 开发 UDF
 
@@ -20,10 +20,11 @@ public class UDFLower extends UDF {
 }
 ```
 
-编译 UDF 需要 `hive-exec-3.1.3.jar` 和 `hadoop-common-3.3.4.jar`。在 Hive 安装节点上执行以下命令。
+编译 UDF 需要 `hive-exec` 和 `hadoop-common` jar。在 Hive 安装节点上执行以下命令。
 
 ```bash
-javac -cp "/home/hadoop/hive/lib/hive-exec-3.1.3.jar:/home/hadoop/share/hadoop/common/hadoop-common-3.3.4.jar" UDFLower.java
+CP="$(ls /home/hadoop/hive/lib/hive-exec-*.jar | head -1):$(hadoop classpath)"
+javac -cp "$CP" UDFLower.java
 jar cvf UDFLower.jar UDFLower.class
 ```
 
@@ -51,10 +52,14 @@ DROP TABLE test_hive_udf;
 
 ## 使用 RegexSerDe 解析日志
 
-RegexSerDe 位于 `hive-contrib` 包中，集群文件为 `/home/hadoop/hive/lib/hive-contrib-3.1.3.jar`。使用前先加载该 jar。
+RegexSerDe 位于 `hive-contrib` 包中，jar 文件为 Hive 安装目录 `lib` 下的 `hive-contrib-*.jar`。使用前先上传到 HDFS 并加载。
+
+```bash
+hdfs dfs -put -f /home/hadoop/hive/lib/hive-contrib-*.jar /tmp/hive-contrib.jar
+```
 
 ```sql
-ADD JAR /home/hadoop/hive/lib/hive-contrib-3.1.3.jar;
+ADD JAR hdfs://Ucluster/tmp/hive-contrib.jar;
 CREATE TABLE logs (
   host STRING,
   identity STRING

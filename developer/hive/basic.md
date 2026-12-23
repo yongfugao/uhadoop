@@ -12,7 +12,7 @@
 
 ### Hive CLI
 
-在 Master 或 Client 节点执行 `hive --version` 查看版本，当前集群返回 Hive 3.1.3。执行 `hive` 进入交互式命令行。
+在 Master 或 Client 节点执行 `hive --version` 查看版本。执行 `hive` 进入交互式命令行。
 
 ### Beeline
 
@@ -69,13 +69,13 @@ hive -f query.sql
 
 ## 执行引擎
 
-Hive 默认使用 MapReduce 引擎。集群已安装 Tez 0.10.2，可以在 Hive CLI 或 Beeline 会话中切换执行引擎。
+Hive 默认使用 MapReduce 引擎。如果集群安装了 Tez，可以在 Hive CLI 或 Beeline 会话中切换执行引擎。
 
 ```sql
 SET hive.execution.engine=tez;
 ```
 
-切回 MapReduce 引擎执行 `SET hive.execution.engine=mr;`。集群同时支持使用 Spark 作为 Hive 执行引擎，执行 `SET hive.execution.engine=spark;` 后，查询通过 Hive on Spark 执行。
+切回 MapReduce 引擎执行 `SET hive.execution.engine=mr;`。支持 Hive on Spark 的集群还可以执行 `SET hive.execution.engine=spark;`，查询通过 Hive on Spark 执行。
 
 该设置只对当前会话生效。需要持久修改时，在 `hive-site.xml` 中设置 `hive.execution.engine`，修改方法见[Hive 高阶使用](/uhadoop/developer/hive/advanced)。需要使用 Spark SQL 时见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 

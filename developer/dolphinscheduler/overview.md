@@ -1,6 +1,6 @@
 # DolphinScheduler概述
 
-DolphinScheduler 是可视化的工作流调度系统。UHadoop 集群在 master1 节点部署 DolphinScheduler 3.1.9，用于定义工作流、编排任务依赖、配置定时调度和查看任务实例。
+DolphinScheduler 是可视化的工作流调度系统。UHadoop 集群在 master1 节点部署 DolphinScheduler，用于定义工作流、编排任务依赖、配置定时调度和查看任务实例。
 
 ## 部署拓扑
 

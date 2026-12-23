@@ -21,7 +21,7 @@ NodeManager 管理每个节点可分配给 YARN 的资源，调度器管理单�
 
 规整化计算公式为 `ceil(a / b) * b`，其中 `a` 是应用程序申请的资源量，`b` 是规整化因子。例如最小分配内存为 1024 MB 时，申请 1500 MB 内存，规整化因子为 1024 时得到 2048 MB，规整化因子为 512 时得到 1536 MB。
 
-当前版本 UHadoop 集群默认使用 Fair Scheduler，实际调度器和参数值以 `yarn-site.xml` 中的配置为准。调度器说明见[YARN调度器](/uhadoop/developer/yarn/scheduler)。
+UHadoop 集群默认使用 Fair Scheduler，实际调度器和参数值以 `yarn-site.xml` 中的配置为准。调度器说明见[YARN调度器](/uhadoop/developer/yarn/scheduler)。
 
 ## 修改资源参数
 

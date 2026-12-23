@@ -20,7 +20,7 @@ Hive 连接方式和 SQL 示例见[Hive 基础使用](/uhadoop/developer/hive/ba
 
 ## Spark Notebook
 
-Hue 的 Spark Notebook 通过 master1 上的 Livy 0.8.0 服务提交 Spark 和 PySpark 作业，Livy 端口为 8998，服务脚本为 `livyserver`。使用 Notebook 前确认集群已安装 Spark，且 Livy 服务正在运行。
+Hue 的 Spark Notebook 通过 master1 上的 Livy 服务提交 Spark 和 PySpark 作业，Livy 端口为 8998，服务脚本为 `livyserver`。使用 Notebook 前确认集群已安装 Spark，且 Livy 服务正在运行。
 
 页面提示 `The app won't work without a running Livy Spark Server` 时，检查 Livy 服务状态，方法见[Hue 常见问题](/uhadoop/developer/hue/faq)。Spark 交互式开发见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 

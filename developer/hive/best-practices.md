@@ -32,7 +32,7 @@ TBLPROPERTIES ("hbase.table.name" = "t1");
 
 ## 执行引擎与内存
 
-Hive 默认使用 MapReduce 引擎。集群已安装 Tez 0.10.2 并配置了 Hive on Spark，可以在会话中切换执行引擎。
+Hive 默认使用 MapReduce 引擎。集群安装 Tez 并支持 Hive on Spark 时，可以在会话中切换执行引擎。
 
 ```sql
 -- 使用 Tez 执行引擎

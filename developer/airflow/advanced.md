@@ -1,6 +1,6 @@
 # Airflow 高阶使用
 
-本文介绍 Airflow 2.10.5 的 DAG 控制流、服务管理、日志、用户管理和元数据备份。Airflow 部署在 master1 节点，服务进程以 `hadoop` 用户运行。
+本文介绍 Airflow 的 DAG 控制流、服务管理、日志、用户管理和元数据备份。Airflow 部署在 master1 节点，服务进程以 `hadoop` 用户运行。
 
 ## DAG 控制流
 
@@ -53,7 +53,7 @@ Airflow 使用 Flask-AppBuilder 数据库认证。执行以下命令加载 Airfl
 ```bash
 su -s /bin/bash hadoop
 export AIRFLOW_HOME=/home/hadoop/airflow
-export PATH=/home/hadoop/.conda/envs/airflow-2.10.5/bin:$PATH
+export PATH=$(ls -d /home/hadoop/.conda/envs/airflow*/bin | head -1):$PATH
 airflow users list
 ```
 

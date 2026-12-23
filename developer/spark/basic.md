@@ -38,10 +38,10 @@ spark-submit --master yarn --deploy-mode client --num-executors 1 --executor-cor
 
 命令执行完成后，输出中包含 `Pi is roughly 3.141120` 一行，计算结果随随机采样略有差异。
 
-Scala 和 Java 示例位于 `/home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar`。以 cluster 模式提交 SparkPi 示例如下。
+Scala 和 Java 示例位于 `/home/hadoop/spark/examples/jars/spark-examples*.jar`。以 cluster 模式提交 SparkPi 示例如下。
 
 ```bash
-spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.examples.SparkPi --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G /home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar 10
+spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.examples.SparkPi --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G /home/hadoop/spark/examples/jars/spark-examples*.jar 10
 ```
 
 ### 选择部署模式
@@ -51,7 +51,7 @@ spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.exampl
 - client 模式将 Driver 运行在提交作业的节点。作业输出直接打印到终端，适合调试和交互式任务。提交命令后客户端需要保持连接，直到作业结束。
 - cluster 模式将 Driver 运行在 YARN ApplicationMaster 中。客户端提交作业后可以断开连接，适合生产作业。标准输出和错误信息写入 YARN 日志，需要到日志中查看。
 
-Spark 3.5 使用 `--master yarn --deploy-mode client` 或 `--master yarn --deploy-mode cluster` 指定部署模式。
+提交作业时使用 `--master yarn --deploy-mode client` 或 `--master yarn --deploy-mode cluster` 指定部署模式。
 
 ## Spark Shell 与 RDD 基础操作
 

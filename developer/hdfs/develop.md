@@ -6,13 +6,13 @@ HDFS 支持通过 Hadoop Java API 以及 WebHDFS、HttpFS 两种 HTTP 接口访�
 
 ### 依赖与初始化
 
-集群使用 Hadoop 3.3.4。Maven 项目可以引入与集群版本一致的客户端依赖。
+Maven 项目引入的 `hadoop-client` 依赖版本应与集群 Hadoop 版本一致，可通过 `hadoop version` 查看集群版本。在 `pom.xml` 中将 `hadoop.version` 设置为对应版本。
 
 ```xml
 <dependency>
   <groupId>org.apache.hadoop</groupId>
   <artifactId>hadoop-client</artifactId>
-  <version>3.3.4</version>
+  <version>${hadoop.version}</version>
 </dependency>
 ```
 

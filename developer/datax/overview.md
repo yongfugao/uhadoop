@@ -1,13 +1,12 @@
 # DataX概述
 
-DataX 是异构数据源离线同步工具，通过读取插件和写入插件在数据源之间同步数据。UHadoop 集群安装 DataX 202303，只提供命令行工具，没有常驻服务。
+DataX 是异构数据源离线同步工具，通过读取插件和写入插件在数据源之间同步数据。UHadoop 集群已安装 DataX，只提供命令行工具，没有常驻服务。
 
 ## 运行环境
 
-- 版本：DataX 202303，运行时显示 `DataX (DATAX-OPENSOURCE-3.0)`。
 - 安装路径：`/home/hadoop/datax`，主程序为 `/home/hadoop/datax/bin/datax.py`。
 - 运行用户：`hadoop`。
-- 运行环境：集群的 `python` 命令，版本为 Python 2.7.5。
+- 运行环境：集群的 `python` 命令，执行 `python --version` 可查看实际版本。
 - 核心配置：`/home/hadoop/datax/conf/core.json`，包含 JVM 参数 `-Xms1G -Xmx1G`。
 - 插件目录：`plugin/reader/` 和 `plugin/writer/`，包含 `hdfsreader`、`hdfswriter`、`mysqlreader`、`mysqlwriter`、`streamreader`、`streamwriter` 等常用插件。
 - 日志目录：`/home/hadoop/datax/log/<YYYY-MM-DD>/`。

@@ -1,10 +1,10 @@
 # Airflow概述
 
-Apache Airflow 是工作流编排和调度平台，通过 DAG 定义任务依赖和调度计划。UHadoop 集群在 master1 节点安装 Airflow 2.10.5，Webserver、Scheduler 和任务执行进程以 `hadoop` 用户运行。文中 `uhadoop-******-master1` 表示 master1 节点的主机名。
+Apache Airflow 是工作流编排和调度平台，通过 DAG 定义任务依赖和调度计划。UHadoop 集群在 master1 节点安装 Airflow，Webserver、Scheduler 和任务执行进程以 `hadoop` 用户运行。文中 `uhadoop-******-master1` 表示 master1 节点的主机名。
 
 ## 部署拓扑
 
-Airflow 安装目录为 `/home/hadoop/airflow`，使用 `/home/hadoop/.conda/envs/airflow-2.10.5` conda 环境和 Python 3.10。
+Airflow 安装目录为 `/home/hadoop/airflow`，命令行工具位于 `/home/hadoop/.conda/envs/` 下以 `airflow` 开头的 conda 环境中。
 
 - Webserver：部署在 master1，端口 8999，提供 Web 管理界面。
 - Scheduler：部署在 master1，解析 DAG 并按调度计划触发任务。

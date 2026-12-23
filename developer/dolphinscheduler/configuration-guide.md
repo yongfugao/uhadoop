@@ -1,6 +1,6 @@
 # DolphinScheduler 配置指引
 
-本文介绍 DolphinScheduler 3.1.9 的安装路径、配置文件、服务管理、日志和注册信息。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
+本文介绍 DolphinScheduler 的安装路径、配置文件、服务管理、日志和注册信息。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
 
 ## 安装路径与配置
 

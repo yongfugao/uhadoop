@@ -8,7 +8,7 @@
 | --- | --- |
 | `UnknownHostException: Ucluster` | 执行目录不在 `/home/hadoop/conf`，DataX 找不到 Hadoop 配置。先进入 `/home/hadoop/conf` 目录再执行，或将 Hadoop 配置文件加入 DataX classpath。 |
 | `HdfsWriter-02` 提示目标路径不存在 | HDFS 写入前目标目录必须存在。执行 `hadoop fs -mkdir -p <目录>` 创建目录。 |
-| Python 版本或启动错误 | 集群的 `python` 命令为 Python 2.7.5，DataX 使用该运行时。执行 `python --version` 检查版本，确认命令使用集群的 Python 2.7.5 环境。 |
+| Python 版本或启动错误 | DataX 使用集群的 `python` 命令运行。执行 `python --version` 检查版本，确认命令指向集群自带的 Python 解释器。 |
 | 内存不足或 OOM | 调整 JVM 堆内存。`conf/core.json` 中的 JVM 参数为 `-Xms1G -Xmx1G`，可以使用 `-j/--jvm` 参数覆盖，或修改 `conf/core.json` 中的参数后重试。同时检查 `channel` 并发设置。 |
 
 ## 排查入口

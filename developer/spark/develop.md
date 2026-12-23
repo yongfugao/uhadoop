@@ -4,7 +4,7 @@
 
 ## SparkSession 示例
 
-Spark 3.5 使用 `SparkSession` 编写 Spark SQL 程序。以下 Python 示例创建会话，查询 Hive 数据库并创建一个临时测试表。
+使用 `SparkSession` 编写 Spark SQL 程序。以下 Python 示例创建会话，查询 Hive 数据库并创建一个临时测试表。
 
 ```python
 from pyspark.sql import SparkSession
@@ -39,29 +39,29 @@ Spark 的配置目录 `/home/hadoop/spark/conf/` 中已包含 `hive-site.xml`，
 
 ## 打包 Java 和 Scala 应用
 
-Java 和 Scala 应用使用 Maven 或 SBT 构建，依赖使用 Spark 3.5.3 和 Scala 2.12 坐标。集群已提供 Spark 依赖，打包时使用 `provided` 作用域。Maven 依赖示例如下。
+Java 和 Scala 应用使用 Maven 或 SBT 构建。依赖的 Spark 版本和 Scala 版本应与集群一致，可通过 `spark-submit --version` 查看。集群已提供 Spark 依赖，打包时使用 `provided` 作用域。Maven 依赖示例如下，将 `spark.version` 和 `scala.binary.version` 设置为集群实际版本。
 
 ```xml
 <dependency>
   <groupId>org.apache.spark</groupId>
-  <artifactId>spark-core_2.12</artifactId>
-  <version>3.5.3</version>
+  <artifactId>spark-core_${scala.binary.version}</artifactId>
+  <version>${spark.version}</version>
   <scope>provided</scope>
 </dependency>
 <dependency>
   <groupId>org.apache.spark</groupId>
-  <artifactId>spark-sql_2.12</artifactId>
-  <version>3.5.3</version>
+  <artifactId>spark-sql_${scala.binary.version}</artifactId>
+  <version>${spark.version}</version>
   <scope>provided</scope>
 </dependency>
 ```
 
-SBT 配置示例如下。
+SBT 配置示例如下，占位符替换为集群实际版本。
 
 ```scala
-scalaVersion := "2.12.18"
-libraryDependencies += "org.apache.spark" %% "spark-core" % "3.5.3" % "provided"
-libraryDependencies += "org.apache.spark" %% "spark-sql" % "3.5.3" % "provided"
+scalaVersion := "<集群 Scala 版本>"
+libraryDependencies += "org.apache.spark" %% "spark-core" % "<集群 Spark 版本>" % "provided"
+libraryDependencies += "org.apache.spark" %% "spark-sql" % "<集群 Spark 版本>" % "provided"
 ```
 
 提交打包后的 jar 时使用 `spark-submit --class <主类> <应用jar> [参数]`。应用依赖的其他 jar 通过 `--jars` 传入，配置文件或数据文件通过 `--files` 分发到各节点。

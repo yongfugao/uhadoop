@@ -7,7 +7,7 @@
 - 任务应具有幂等性，重复执行时不会产生重复数据或错误结果。
 - 避免在 DAG 解析阶段执行耗时操作，不要在 Scheduler 中做重型计算。
 - 任务由 LocalExecutor 在 master1 上执行。重计算任务考虑 master1 的资源限制，优先提交到 YARN 或其他集群计算组件，提交方法见[YARN概述](/uhadoop/developer/yarn/overview)。
-- DAG 或任务需要的 Python 依赖安装到 `/home/hadoop/.conda/envs/airflow-2.10.5` conda 环境中。
+- DAG 或任务需要的 Python 依赖安装到 Airflow 的 conda 环境中。
 - 在任务中输出关键日志，便于在 Web UI 和日志目录中排查问题。DataX 等外部命令的日志也需要保留。
 - 使用 DataX 同步数据时，先进入 `/home/hadoop/conf` 再执行命令。Airflow 调度 DataX 的 DAG 示例见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，DataX 作业配置见[DataX 基础使用](/uhadoop/developer/datax/basic)。
 

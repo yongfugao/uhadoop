@@ -1,6 +1,6 @@
 # Airflow 关键配置
 
-本文介绍 Airflow 2.10.5 的主要配置文件和配置项。Airflow 安装目录为 `/home/hadoop/airflow`，使用 `/home/hadoop/.conda/envs/airflow-2.10.5` conda 环境和 Python 3.10。
+本文介绍 Airflow 的主要配置文件和配置项。Airflow 安装目录为 `/home/hadoop/airflow`，命令行工具位于 `/home/hadoop/.conda/envs/` 下以 `airflow` 开头的 conda 环境中。
 
 ## 配置文件
 

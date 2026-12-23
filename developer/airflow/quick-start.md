@@ -1,6 +1,6 @@
 # Airflow 快速开始
 
-本文介绍在 UHadoop 集群部署和运行第一个 Airflow 2.10.5 DAG。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
+本文介绍在 UHadoop 集群部署和运行第一个 Airflow DAG。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
 
 ## 准备工作
 
@@ -11,11 +11,11 @@
 ```bash
 su -s /bin/bash hadoop
 export AIRFLOW_HOME=/home/hadoop/airflow
-export PATH=/home/hadoop/.conda/envs/airflow-2.10.5/bin:$PATH
+export PATH=$(ls -d /home/hadoop/.conda/envs/airflow*/bin | head -1):$PATH
 airflow version
 ```
 
-`airflow version` 输出 `2.10.5`。后续 `airflow` 命令执行前需要先加载该环境。
+`airflow version` 输出 Airflow 版本号，确认命令可用。后续执行 `airflow` 命令前需要先加载该环境。
 
 ## 编写并上传 DAG
 

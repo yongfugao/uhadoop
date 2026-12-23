@@ -15,7 +15,7 @@ airflow dags list-import-errors
 
 ## DAG 导入错误
 
-执行 `airflow dags list-import-errors` 查看错误堆栈。常见原因包括 Python 语法错误、缺少依赖包和导入路径错误。确认 DAG 使用的 Python 依赖已安装到 `/home/hadoop/.conda/envs/airflow-2.10.5` 环境，修正 DAG 文件后等待 Scheduler 重新解析。
+执行 `airflow dags list-import-errors` 查看错误堆栈。常见原因包括 Python 语法错误、缺少依赖包和导入路径错误。确认 DAG 使用的 Python 依赖已安装到 Airflow 的 conda 环境中，修正 DAG 文件后等待 Scheduler 重新解析。
 
 ## Web UI 无法访问
 

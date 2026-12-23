@@ -1,6 +1,6 @@
 # Hive概述
 
-Hive 是 UHadoop 集群中的数据仓库组件，使用类 SQL 语句查询和分析存储在 HDFS 与 HBase 中的数据。UHadoop 集群部署 Hive 3.1.3，运行在 Hadoop 3.3.4 之上，安装目录为 `/home/hadoop/hive`。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点的主机名。
+Hive 是 UHadoop 集群中的数据仓库组件，使用类 SQL 语句查询和分析存储在 HDFS 与 HBase 中的数据。安装目录为 `/home/hadoop/hive`。文中 `uhadoop-******-master1` 和 `uhadoop-******-master2` 表示两个 Master 节点的主机名。
 
 ## 组件结构
 
@@ -15,7 +15,7 @@ Hive 数据默认存储在 `/user/hive/warehouse`，配置目录为 `/home/hadoo
 
 ## 执行引擎
 
-Hive 将 SQL 语句转换为 MapReduce、Tez 或 Spark 作业执行。默认执行引擎为 `mr`。集群已安装 Tez 0.10.2 并配置了 Hive on Spark，可以在会话中设置 `hive.execution.engine` 为 `tez` 或 `spark`。引擎切换方法见[Hive 基础使用](/uhadoop/developer/hive/basic)。
+Hive 将 SQL 语句转换为 MapReduce、Tez 或 Spark 作业执行。默认执行引擎为 `mr`。如果集群已安装并配置对应引擎，可以在会话中将 `hive.execution.engine` 设置为 `tez` 或 `spark`。引擎切换方法见[Hive 基础使用](/uhadoop/developer/hive/basic)。
 
 ## 相关页面
 
