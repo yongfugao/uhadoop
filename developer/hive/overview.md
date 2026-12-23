@@ -15,13 +15,13 @@ Hive 数据默认存储在 `/user/hive/warehouse`，配置目录为 `/home/hadoo
 
 ## 执行引擎
 
-Hive 将 SQL 语句转换为 MapReduce、Tez 或 Spark 作业执行。默认执行引擎为 `mr`。如果集群已安装并配置对应引擎，可以在会话中将 `hive.execution.engine` 设置为 `tez` 或 `spark`。引擎切换方法见[Hive 基础使用](/uhadoop/developer/hive/basic)。
+Hive 将 SQL 语句转换为 MapReduce、Tez 或 Spark 作业执行。默认执行引擎为 `mr`。Tez 为可选组件，创建集群时可按需安装；集群安装对应引擎后，可以在会话中将 `hive.execution.engine` 设置为 `tez` 或 `spark`。引擎切换方法见[Hive 基础使用](/uhadoop/developer/hive/basic)。
 
 ## 相关页面
 
 - [Hive 基础使用](/uhadoop/developer/hive/basic)介绍连接方式、SQL 操作和执行引擎切换。
 - [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍服务重启、参数配置、调优和元数据。
 - [Hive 开发指南](/uhadoop/developer/hive/develop)介绍 UDF 和 RegexSerDe 开发。
-- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表和引擎实践建议。
+- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、数据湖表查询和引擎实践建议。
 - [Hive 常见问题](/uhadoop/developer/hive/faq)汇总常见问题和排查方法。
 - [Hadoop FAQ](/uhadoop/user/hadoop)提供用户侧问题汇总。
