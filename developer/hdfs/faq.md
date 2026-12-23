@@ -49,7 +49,7 @@ HDFS 支持多个客户端并发读取，也支持一个客户端写入时其他
 
 ## 添加 Core 节点后是否需要数据均衡
 
-添加节点成功后，后台会自动进行数据均衡。如果较长时间后数据仍不均衡，可以在控制台**数据均衡**页面提交请求，或在 Master 节点执行 `/home/hadoop/sbin/start-balancer.sh -threshold 10`。阈值和带宽配置见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。
+添加节点成功后，后台会自动进行数据均衡。如果较长时间后数据仍不均衡，可以在控制台**数据均衡**页面提交请求，或在 Master 节点执行 `/home/hadoop/sbin/start-balancer.sh -threshold 10`。阈值和带宽配置见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。使用率较低的集群可按其中的 `balance.sh` 脚本手动调整带宽和阈值。
 
 ## 相关页面
 

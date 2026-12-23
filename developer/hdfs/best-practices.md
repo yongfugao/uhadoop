@@ -37,7 +37,7 @@ HDFS 默认开启回收站，`fs.trash.interval=7320`，单位为分钟，约 5 
 
 ## 使用 Balancer 进行容量均衡
 
-新增或扩容 Core 节点后需要执行数据均衡。控制台的**数据均衡**功能和命令行 Balance 参数、阈值及带宽调优见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。数据均衡会占用网络和磁盘资源，建议在业务低峰期执行。
+新增或扩容 Core 节点后需要执行数据均衡。控制台的**数据均衡**功能和命令行 Balance 参数、阈值及带宽调优见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。集群使用率低于控制台最小阈值 5% 时，可按高阶使用中的 `balance.sh` 脚本手动设置带宽和 1% 阈值执行均衡。数据均衡会占用网络和磁盘资源，建议在业务低峰期执行。
 
 ## 读写注意事项
 

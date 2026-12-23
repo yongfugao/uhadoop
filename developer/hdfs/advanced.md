@@ -26,6 +26,24 @@
 
 集群管理页面的**数据均衡**功能可以执行均衡，操作说明见[数据均衡](/uhadoop/guide/instance/balance)。控制台提供磁盘使用率和占用带宽两个参数。数据均衡会占用网络和磁盘资源，建议在业务低峰期执行。
 
+### 低使用率集群手动均衡
+
+如果集群 HDFS 总容量较大而实际使用率较低，控制台“数据均衡”的磁盘使用率阈值最小为 5，可能无法触发数据均衡。例如总容量 1000TB、实际数据 40TB 时使用率约为 4%，新增 Core 节点后新节点上可能没有数据。
+
+此时在 Master 节点执行手动均衡脚本，将带宽设置为 300 MiB/s，磁盘使用率差值设置为 1%。
+
+```bash
+bash /home/hadoop/.versions/umrAgent/script/balance.sh 314572800 1
+```
+
+第一个参数为均衡带宽，单位为字节每秒，`314572800` 约等于 300 MiB/s；第二个参数为磁盘使用率差值阈值，单位为百分比。脚本会调用 `hdfs dfsadmin -setBalancerBandwidth` 设置带宽，并通过 `start-balancer.sh` 启动均衡。
+
+如果需要中止均衡，执行以下命令。
+
+```bash
+bash /home/hadoop/sbin/stop-balancer.sh
+```
+
 ### 通过命令行执行
 
 执行以下命令查看 Balancer 参数帮助。
