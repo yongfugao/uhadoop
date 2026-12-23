@@ -1,6 +1,6 @@
 # DolphinScheduler 最佳实践
 
-本文总结 DolphinScheduler 在工作流设计、任务命令、权限、调度告警和备份方面的建议。具体操作见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)和[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+本文总结 DolphinScheduler 在工作流设计、任务命令、权限、调度告警和备份方面的建议。具体操作见[DolphinScheduler 快速开始](/uhadoop/developer/dolphinscheduler/quick-start)、[DolphinScheduler 集成示例](/uhadoop/developer/dolphinscheduler/integration-example)和[DolphinScheduler 配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)。
 
 ## 工作流设计
 
@@ -31,8 +31,8 @@
 ## 相关页面
 
 - 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
-- 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
-- Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+- 工作流创建和任务配置见[DolphinScheduler 快速开始](/uhadoop/developer/dolphinscheduler/quick-start)。
+- Shell 任务示例见[DolphinScheduler 集成示例](/uhadoop/developer/dolphinscheduler/integration-example)，服务管理和日志见[DolphinScheduler 配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)。
 - 常见问题见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 - DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，Airflow 编排见[Airflow概述](/uhadoop/developer/airflow/overview)。
 - HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。

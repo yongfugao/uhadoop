@@ -14,7 +14,7 @@ DataX 是命令行工具，调度系统通过命令行调用 `/home/hadoop/datax
 
 ## 在 Airflow 中调度 DataX
 
-Airflow 使用 `BashOperator` 执行 DataX 命令。DAG 文件放在 master1 的 `/home/hadoop/airflow/dags` 目录，文件所有者为 `hadoop`。DAG 的编写和部署方法见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+Airflow 使用 `BashOperator` 执行 DataX 命令。DAG 文件放在 master1 的 `/home/hadoop/airflow/dags` 目录，文件所有者为 `hadoop`。DAG 的编写和部署方法见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 
 以下 DAG 包含一个 `datax` 任务，任务执行 DataX 作业。将 `/path/to/job.json` 替换为实际作业文件路径。
 
@@ -47,7 +47,7 @@ airflow dags unpause datax_job
 airflow dags trigger datax_job
 ```
 
-如果 DAG 已暂停，先执行 `airflow dags unpause datax_job` 恢复，再触发运行。执行任务的日志可以在 Airflow Web UI 中查看，服务日志和任务日志路径见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。Airflow 命令行环境设置见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+如果 DAG 已暂停，先执行 `airflow dags unpause datax_job` 恢复，再触发运行。执行任务的日志可以在 Airflow Web UI 中查看，服务日志和任务日志路径见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。Airflow 命令行环境设置见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 
 ## 在 DolphinScheduler 中调度 DataX
 
@@ -61,7 +61,7 @@ DolphinScheduler 调度 DataX 有两种方式。当前集群的 `conf/dolphinsch
 cd /home/hadoop/conf && python /home/hadoop/datax/bin/datax.py /path/to/job.json
 ```
 
-将 `/path/to/job.json` 替换为 Worker 节点可读取的作业文件路径。任务由 Core 节点上的 Worker 执行，执行用户需要能读取作业 JSON、Hadoop 配置文件和 DataX 安装目录。工作流创建和上线方法见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
+将 `/path/to/job.json` 替换为 Worker 节点可读取的作业文件路径。任务由 Core 节点上的 Worker 执行，执行用户需要能读取作业 JSON、Hadoop 配置文件和 DataX 安装目录。工作流创建和上线方法见[DolphinScheduler 快速开始](/uhadoop/developer/dolphinscheduler/quick-start)。
 
 ### 配置 DataX 任务类型
 
@@ -72,7 +72,7 @@ export DATAX_LAUNCHER=/home/hadoop/datax/bin/datax.py
 export PYTHON_LAUNCHER=/usr/bin/python
 ```
 
-保存后重启 DolphinScheduler 的相关服务使环境变量生效，服务重启方法见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。重启后可以在工作流中使用 DataX 任务节点，参数按 DataX 插件配置填写。
+保存后重启 DolphinScheduler 的相关服务使环境变量生效，服务重启方法见[DolphinScheduler 配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)。重启后可以在工作流中使用 DataX 任务节点，参数按 DataX 插件配置填写。
 
 ## 日志与失败处理
 
@@ -98,6 +98,6 @@ DataX 自身日志写入执行节点上的 `/home/hadoop/datax/log/<YYYY-MM-DD>/
 - 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
 - HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - 常见错误处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
-- Airflow 配置见[Airflow概述](/uhadoop/developer/airflow/overview)，DAG 部署见[Airflow 基础使用](/uhadoop/developer/airflow/basic)，服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
-- DolphinScheduler 配置见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)，工作流创建见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)，服务重启见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+- Airflow 配置见[Airflow概述](/uhadoop/developer/airflow/overview)，DAG 部署见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)，服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
+- DolphinScheduler 配置见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)，工作流创建见[DolphinScheduler 快速开始](/uhadoop/developer/dolphinscheduler/quick-start)，服务重启见[DolphinScheduler 配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)。
 - HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。

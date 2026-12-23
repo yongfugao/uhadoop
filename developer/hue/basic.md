@@ -34,6 +34,14 @@ YARN 应用查看方法见[YARN概述](/uhadoop/developer/yarn/overview)。
 
 Hue 使用 `useradmin` 应用管理用户和组。管理员登录后进入管理用户页面创建用户，在组页面创建组，选择组后设置权限并保存。首次登录和管理员账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。
 
+## 添加配置
+
+Hue 主配置文件为 `/home/hadoop/hue/desktop/conf/hue.ini`。可以通过控制台**服务管理**页面的参数配置修改 Hue 参数，也可以直接修改 `hue.ini` 后重启 Hue 服务使配置生效。配置项和日志目录说明见[Hue 高阶使用](/uhadoop/developer/hue/advanced)。
+
+## 调整 YARN 队列
+
+在 Hue 的 Hive 或 Spark 编辑器中，可以通过会话参数指定使用的 YARN 队列。Hive on MapReduce 使用 `mapreduce.job.queuename`，Hive on Tez 使用 `tez.queue.name`，Spark SQL 使用 `spark.yarn.queue`。参数值填写控制台 YARN 队列管理页面中配置的队列名称，修改后重新执行查询或重启对应服务。
+
 ## 相关页面
 
 - 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。

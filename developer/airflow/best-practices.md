@@ -1,6 +1,6 @@
 # Airflow 最佳实践
 
-本文总结 Airflow DAG 开发和运维中的建议。编写和部署方法见[Airflow 基础使用](/uhadoop/developer/airflow/basic)，运维操作见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
+本文总结 Airflow DAG 开发和运维中的建议。编写和部署方法见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)，运维操作见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 
 ## DAG 开发
 
@@ -26,7 +26,7 @@
 ## 相关页面
 
 - 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
-- DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+- DAG 编写、部署和测试见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 - 服务管理、日志和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。
 - DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。

@@ -11,7 +11,7 @@ airflow dags list
 airflow dags list-import-errors
 ```
 
-等待 Scheduler 完成解析后再次查看。如果仍然没有显示，检查 `scheduler.log` 中的解析错误和文件权限。Airflow 命令行环境见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+等待 Scheduler 完成解析后再次查看。如果仍然没有显示，检查 `scheduler.log` 中的解析错误和文件权限。Airflow 命令行环境见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 
 ## DAG 导入错误
 
@@ -39,7 +39,7 @@ airflow dags list-import-errors
 ## 相关页面
 
 - 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
-- DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+- DAG 编写、部署和测试见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 - 服务管理、日志、配置和用户管理见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)。
 - DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
 - Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群服务管理见[服务管理](/uhadoop/guide/service/index)。

@@ -75,6 +75,15 @@ boolean deleted = fs.delete(new Path("/tmp/hdfs_dst.txt"), false);
 System.out.println(deleted);
 ```
 
+### 移动或重命名文件
+
+使用 `fs.rename` 移动或重命名文件或目录。源路径和目标路径需要位于同一个文件系统内。
+
+```java
+boolean renamed = fs.rename(new Path("/tmp/hdfs_dst.txt"), new Path("/tmp/hdfs_renamed.txt"));
+System.out.println(renamed);
+```
+
 ### 创建和递归删除目录
 
 使用 `fs.mkdirs` 嵌套创建目录，删除目录时先确认目录存在，再使用 `fs.delete` 递归删除。

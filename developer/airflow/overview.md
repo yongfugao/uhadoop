@@ -20,8 +20,10 @@ Webserver 使用 Flask-AppBuilder 数据库认证，管理员用户为 `admin`�
 
 ## 相关页面
 
-- [Airflow 基础使用](/uhadoop/developer/airflow/basic)介绍 DAG 编写、部署和测试。
-- [Airflow 高阶使用](/uhadoop/developer/airflow/advanced)介绍服务管理、日志、配置和用户管理。
+- [Airflow 快速开始](/uhadoop/developer/airflow/quick-start)介绍 DAG 编写、部署和测试。
+- [Airflow 代码示例](/uhadoop/developer/airflow/code-example)介绍调度和任务依赖示例。
+- [Airflow 关键配置](/uhadoop/developer/airflow/key-configuration)介绍 `airflow.cfg` 配置项。
+- [Airflow 高阶使用](/uhadoop/developer/airflow/advanced)介绍 DAG 控制流、服务管理、日志和用户管理。
 - [Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)介绍 DAG 开发和运维建议。
 - [Airflow 常见问题](/uhadoop/developer/airflow/faq)汇总常见问题和处理方法。
 - [DataX 最佳实践](/uhadoop/developer/datax/best-practices)介绍 DataX 调度集成。

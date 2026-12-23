@@ -69,13 +69,17 @@
         * [Sqoop2开发指南](/uhadoop/developer/sqoop2dev)
         * DolphinScheduler
             * [DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)
-            * [基础使用](/uhadoop/developer/dolphinscheduler/basic)
-            * [高阶使用](/uhadoop/developer/dolphinscheduler/advanced)
+            * [快速开始](/uhadoop/developer/dolphinscheduler/quick-start)
+            * [集成示例](/uhadoop/developer/dolphinscheduler/integration-example)
+            * [配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)
             * [最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)
             * [常见问题](/uhadoop/developer/dolphinscheduler/faq)
         * Airflow
             * [Airflow概述](/uhadoop/developer/airflow/overview)
-            * [基础使用](/uhadoop/developer/airflow/basic)
+            * [快速开始](/uhadoop/developer/airflow/quick-start)
+            * 基础使用
+                * [代码示例](/uhadoop/developer/airflow/code-example)
+                * [关键配置](/uhadoop/developer/airflow/key-configuration)
             * [高阶使用](/uhadoop/developer/airflow/advanced)
             * [最佳实践](/uhadoop/developer/airflow/best-practices)
             * [常见问题](/uhadoop/developer/airflow/faq)

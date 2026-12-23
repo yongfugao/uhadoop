@@ -1,10 +1,16 @@
 # Spark 基础使用
 
-本文介绍在 UHadoop 集群使用 `spark-submit` 提交作业、启动交互式环境以及查看作业日志。命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+本文介绍在 UHadoop 集群使用 `spark-submit` 提交作业、使用 Spark Shell、PySpark、Spark SQL 以及查看作业日志。命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+
+## 前提条件
+
+- 集群已安装 Spark，安装目录为 `/home/hadoop/spark`，`spark-submit`、`spark-shell`、`pyspark` 和 `spark-sql` 已加入 PATH。
+- 执行 `spark-submit --version` 可以查看 Spark 版本信息。
+- 集群访问方式见[集群访问](/uhadoop/developer/access)。
 
 ## spark-submit 基本用法
 
-Spark 安装目录为 `/home/hadoop/spark`。执行 `spark-submit --version` 可以查看 Spark 版本信息。`spark-submit` 的常用参数如下。
+`spark-submit` 的常用参数如下。
 
 | 参数 | 说明 |
 | --- | --- |
@@ -22,7 +28,7 @@ Spark 安装目录为 `/home/hadoop/spark`。执行 `spark-submit --version` 可
 
 集群的 `spark-defaults.conf` 中配置了较大的默认资源，`spark.driver.memory` 默认值为 `8g`，`spark.executor.memory` 默认值为 `4g`，`spark.executor.cores` 默认值为 `4`，`spark.driver.cores` 默认值为 `2`。提交作业时传入的参数会覆盖对应的默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源。完整默认配置见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
 
-## 提交示例
+### 提交示例
 
 以下命令以 client 模式提交 Spark 自带的 Python Pi 示例，资源设置为 1 个 Executor、1 核、1G 内存。
 
@@ -38,9 +44,7 @@ Scala 和 Java 示例位于 `/home/hadoop/spark/examples/jars/spark-examples_2.1
 spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.examples.SparkPi --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G /home/hadoop/spark/examples/jars/spark-examples_2.12-3.5.3.jar 10
 ```
 
-示例程序使用的数据文件位于 `/home/hadoop/spark/examples/src/main/resources/`。cluster 模式的输出写入 YARN 日志，查看方法见下文。
-
-## 选择部署模式
+### 选择部署模式
 
 `--deploy-mode` 决定 Driver 的运行位置，可以根据作业场景选择。
 
@@ -49,23 +53,58 @@ spark-submit --master yarn --deploy-mode cluster --class org.apache.spark.exampl
 
 Spark 3.5 使用 `--master yarn --deploy-mode client` 或 `--master yarn --deploy-mode cluster` 指定部署模式。
 
-## 启动交互式环境
+## Spark Shell 与 RDD 基础操作
 
-`spark-shell`、`pyspark` 和 `spark-sql` 已加入 PATH。交互式任务使用 client 模式，Driver 运行在提交命令的节点，结果直接显示在终端。以下命令以 1 个 Executor、1 核、1G 内存启动。
+使用 `spark-shell` 进入 Scala 交互式环境，以下命令以 1 个 Executor、1 核、1G 内存启动。
 
 ```bash
 spark-shell --master yarn --deploy-mode client --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G
-pyspark --master yarn --deploy-mode client --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G
-spark-sql --master yarn --deploy-mode client --num-executors 1 --executor-cores 1 --executor-memory 1g --driver-memory 1g
 ```
 
-集群的 `spark.master` 默认值为 `yarn`，提交命令中指定 `--master yarn --deploy-mode client` 可以明确使用 YARN client 模式。集群默认的 Driver 和 Executor 资源较大，交互式会话可以按需降低资源。
+准备测试文件并上传到 HDFS 后，可以使用 RDD API 统计词频。
 
-`spark-sql` 支持通过 `-e` 执行单条 SQL。以下命令列出 Hive 中的数据库。
+```bash
+echo "hello spark" > /tmp/spark_word.txt
+hadoop fs -put -f /tmp/spark_word.txt /tmp/spark_word.txt
+```
+
+```scala
+val rdd = sc.textFile("hdfs://Ucluster/tmp/spark_word.txt")
+val count = rdd.flatMap(_.split(" ")).map((_, 1)).reduceByKey(_ + _).collect()
+println(count.mkString(","))
+```
+
+执行完成后输出中包含 `(hello,1)` 和 `(spark,1)`。测试结束后可以使用 `hadoop fs -rm -skipTrash /tmp/spark_word.txt` 删除测试文件。
+
+## PySpark 基础使用
+
+使用 `pyspark` 进入 Python 交互式环境。
+
+```bash
+pyspark --master yarn --deploy-mode client --num-executors 1 --executor-cores 1 --executor-memory 1G --driver-memory 1G
+```
+
+以下示例使用 PySpark 读取 HDFS 文件并统计词频。
+
+```python
+from pyspark.sql import SparkSession
+
+spark = SparkSession.builder.appName("PySparkExample").getOrCreate()
+lines = spark.sparkContext.textFile("hdfs://Ucluster/tmp/spark_word.txt")
+counts = lines.flatMap(lambda line: line.split(" ")).map(lambda word: (word, 1)).reduceByKey(lambda a, b: a + b)
+print(counts.collect())
+spark.stop()
+```
+
+## Spark SQL
+
+`spark-sql` 支持通过 `-e` 执行单条 SQL，以下命令列出 Hive 中的数据库。
 
 ```bash
 spark-sql --master yarn --deploy-mode client --driver-memory 1g --executor-memory 1g --num-executors 1 -e "show databases;"
 ```
+
+Spark 配置目录中已包含 `hive-site.xml`，`spark-sql` 可以直接查询 Hive 表。SparkSession 和 Hive 访问说明见[Spark 开发指南](/uhadoop/developer/spark/develop)。
 
 ## 查看作业日志
 

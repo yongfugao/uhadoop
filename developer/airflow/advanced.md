@@ -1,6 +1,20 @@
 # Airflow 高阶使用
 
-本文介绍 Airflow 2.10.5 的服务管理、日志查看、配置修改、用户管理和元数据备份。Airflow 部署在 master1 节点，服务进程以 `hadoop` 用户运行。文中 `uhadoop-******-master1` 表示 master1 节点的主机名，`******` 为实际集群标识。
+本文介绍 Airflow 2.10.5 的 DAG 控制流、服务管理、日志、用户管理和元数据备份。Airflow 部署在 master1 节点，服务进程以 `hadoop` 用户运行。
+
+## DAG 控制流
+
+### 任务触发规则和依赖
+
+`depends_on_past=True` 表示当前任务依赖上一次 DAG 运行中同一任务的成功状态。`trigger_rule` 控制任务的触发条件，常用取值包括 `all_success`、`all_failed`、`one_success` 和 `all_done`。
+
+### 分支任务
+
+使用 `BranchPythonOperator` 或 `BaseBranchOperator` 可以根据条件选择后续执行的分支任务。示例见[Airflow 官方教程](https://airflow.apache.org/docs/apache-airflow/stable/tutorial/task_flow.html)。
+
+### 任务分组
+
+使用 `TaskGroup` 将相关任务分组，便于在 Web UI 中查看和管理。示例见[Airflow 代码示例](/uhadoop/developer/airflow/code-example)。
 
 ## 服务管理
 
@@ -26,29 +40,11 @@ Airflow 的日志目录为 `/var/log/airflow`，该路径软链接到 `/data/.lo
 
 DAG 运行日志和任务执行日志位于 `/var/log/airflow` 目录下，具体路径由 `airflow.cfg` 中的日志配置决定。任务日志也可以在 Web UI 中查看。
 
-DAG 导入错误可以通过命令行查看，命令环境见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
+DAG 导入错误可以通过命令行查看，命令环境见[Airflow 快速开始](/uhadoop/developer/airflow/quick-start)。
 
 ```bash
 airflow dags list-import-errors
 ```
-
-## 配置与端口
-
-配置文件位于 `/home/hadoop/airflow` 目录，主要包括 `airflow.cfg` 和 `webserver_config.py`。`airflow.cfg` 是主配置，包含 DAG 目录、日志目录、执行器、时区和元数据库配置。`webserver_config.py` 是 Webserver 认证配置，使用 Flask-AppBuilder 数据库认证。
-
-`airflow.cfg` 中的主要配置如下。
-
-| 配置项 | 当前值 |
-| --- | --- |
-| `dags_folder` | `/home/hadoop/airflow/dags` |
-| `base_log_folder` | `/var/log/airflow` |
-| `executor` | `LocalExecutor` |
-| `default_timezone` | `Asia/Shanghai` |
-| `load_examples` | `False` |
-
-Airflow 的元数据保存在 master1 本地的 MySQL 数据库中。`airflow.cfg` 包含数据库连接配置，查看和修改时注意文件权限，不要将连接信息写入文档或提交到代码仓库。
-
-Webserver 的监听端口为 `8999`，端口设置在 `/etc/init.d/airflow-webserver` 启动脚本中。修改 `airflow.cfg` 后重启 Webserver 和 Scheduler。修改 `webserver_config.py` 后重启 Webserver。Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。
 
 ## 管理用户和密码
 
@@ -75,10 +71,10 @@ Airflow 的元数据保存在 master1 本地的 MySQL 数据库中，包含 DAG 
 
 ## 相关页面
 
-- 服务角色、部署拓扑和访问方式见[Airflow概述](/uhadoop/developer/airflow/overview)。
-- DAG 编写、部署和测试见[Airflow 基础使用](/uhadoop/developer/airflow/basic)。
-- DAG 开发和运维建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
-- 常见问题见[Airflow 常见问题](/uhadoop/developer/airflow/faq)。
-- DataX 调度集成见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)，作业配置见[DataX 基础使用](/uhadoop/developer/datax/basic)。
-- Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群服务管理见[服务管理](/uhadoop/guide/service/index)。
-- 集群故障排查见[故障排查](/uhadoop/user/troubleshooting)。
+- [Airflow概述](/uhadoop/developer/airflow/overview)介绍部署拓扑和访问方式。
+- [Airflow 快速开始](/uhadoop/developer/airflow/quick-start)介绍 DAG 部署和测试流程。
+- [Airflow 代码示例](/uhadoop/developer/airflow/code-example)介绍调度和任务依赖示例。
+- [Airflow 关键配置](/uhadoop/developer/airflow/key-configuration)介绍 `airflow.cfg` 配置项。
+- [Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)介绍开发和运维建议。
+- [Airflow 常见问题](/uhadoop/developer/airflow/faq)汇总常见故障处理。
+- [服务管理](/uhadoop/guide/service/index)提供控制台服务管理入口。

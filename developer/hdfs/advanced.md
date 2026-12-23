@@ -1,6 +1,6 @@
 # HDFS 高阶使用
 
-本文介绍 HDFS 服务重启、数据均衡、DFSAdmin 常用命令、NameNode 主备状态、文件系统健康和副本管理。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。控制台服务管理入口见[服务管理](/uhadoop/guide/service/index)。
+本文介绍 HDFS 服务重启、数据均衡、DFSAdmin 常用命令、快照、配额、节点下线、NameNode 主备状态、文件系统健康和副本管理。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。控制台服务管理入口见[服务管理](/uhadoop/guide/service/index)。
 
 ## 重启 HDFS 服务
 
@@ -99,6 +99,49 @@ hdfs balancer -threshold 5
 ### 刷新节点
 
 修改 NameNode 的 include 或 exclude 节点配置后，执行 `hdfs dfsadmin -refreshNodes` 使配置生效。节点下线通常通过控制台节点操作完成，执行前确认影响范围。
+
+## Snapshot 快照
+
+HDFS 快照是文件系统的只读时间点副本，可用于数据备份和误操作恢复。创建快照时不会复制数据块，只记录块列表和文件大小，因此创建速度较快。
+
+使用快照前需要先为目录开启快照功能。以下示例在 `/tmp/demo` 目录上操作。
+
+```bash
+hdfs dfsadmin -allowSnapshot /tmp/demo
+hdfs dfs -createSnapshot /tmp/demo snap1
+hdfs dfs -createSnapshot /tmp/demo snap2
+hdfs snapshotDiff /tmp/demo snap1 snap2
+hdfs dfs -renameSnapshot /tmp/demo snap2 snap3
+hdfs lsSnapshottableDir
+hdfs dfs -deleteSnapshot /tmp/demo snap1
+hdfs dfsadmin -disallowSnapshot /tmp/demo
+```
+
+## Quotas 配额
+
+HDFS 支持为目录设置名称配额和空间配额。名称配额限制目录下的文件和目录数量，空间配额限制目录数据占用的空间，副本数计入空间配额。
+
+```bash
+hdfs dfsadmin -setQuota 100 /tmp/demo
+hdfs dfsadmin -setSpaceQuota 100g /tmp/demo
+hdfs dfs -count -q -h /tmp/demo
+hdfs dfsadmin -clrQuota /tmp/demo
+hdfs dfsadmin -clrSpaceQuota /tmp/demo
+```
+
+## 下线 DataNode
+
+Core 节点下线通过控制台节点管理页面操作。Core 节点数量必须大于 3 才能删除，Core1 节点不允许删除。操作入口和截图见[节点操作](/uhadoop/guide/node/operation)中的“删除 Core 节点”。
+
+1. 进入集群管理 > 节点管理，在需要下线的 Core 节点操作列中选择下线节点。
+2. 节点进入下线中状态后，HDFS 会将该节点上的数据同步到其他 DataNode。
+3. 节点状态变为不可用后，点击删除完成节点回收。
+
+下线过程中可使用 `hdfs dfsadmin -report` 查看节点状态和副本情况，确认数据同步完成后再删除节点。
+
+![Core 节点下线入口](/images/guide/datanode_offline.png)
+
+![Core 节点删除](/images/guide/datanode_delete.png)
 
 ## 查看 NameNode 主备状态
 

@@ -41,8 +41,8 @@ DataX 作业失败时，检查 Shell 命令是否在 `/home/hadoop/conf` 目录�
 ## 相关页面
 
 - 服务角色、部署拓扑和登录方式见[DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)。
-- 工作流创建和任务配置见[DolphinScheduler 基础使用](/uhadoop/developer/dolphinscheduler/basic)。
-- Shell 任务示例、服务管理和日志见[DolphinScheduler 高阶使用](/uhadoop/developer/dolphinscheduler/advanced)。
+- 工作流创建和任务配置见[DolphinScheduler 快速开始](/uhadoop/developer/dolphinscheduler/quick-start)。
+- Shell 任务示例见[DolphinScheduler 集成示例](/uhadoop/developer/dolphinscheduler/integration-example)，服务管理和日志见[DolphinScheduler 配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)。
 - 使用建议见[DolphinScheduler 最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)。
 - Web UI 访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)，集群服务管理见[服务管理](/uhadoop/guide/service/index)。
 - 集群使用说明见[集群使用](/uhadoop/user/general)，故障排查见[故障排查](/uhadoop/user/troubleshooting)。
