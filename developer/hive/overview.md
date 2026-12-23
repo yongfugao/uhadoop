@@ -22,6 +22,6 @@ Hive 将 SQL 语句转换为 MapReduce、Tez 或 Spark 作业执行。默认执�
 - [Hive 基础使用](/uhadoop/developer/hive/basic)介绍连接方式、SQL 操作和执行引擎切换。
 - [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍服务重启、参数配置、调优和元数据。
 - [Hive 开发指南](/uhadoop/developer/hive/develop)介绍 UDF 和 RegexSerDe 开发。
-- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、数据湖表查询和引擎实践建议。
+- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、表设计、数据湖表查询和引擎实践建议。
 - [Hive 常见问题](/uhadoop/developer/hive/faq)汇总常见问题和排查方法。
 - [Hadoop FAQ](/uhadoop/user/hadoop)提供用户侧问题汇总。

@@ -1,6 +1,6 @@
 # DataX 高阶使用
 
-本文介绍 DataX 写入 HDFS 的示例、MySQL 到 HDFS 的作业模板和执行参数。涉及 HDFS 的作业需要从 `/home/hadoop/conf` 目录执行。
+本文介绍 DataX 写入 HDFS、MySQL 到 HDFS、HDFS 到 MySQL 的示例，以及执行参数和性能调优建议。涉及 HDFS 的作业需要从 `/home/hadoop/conf` 目录执行。
 
 ## 写入 HDFS 示例
 
@@ -84,6 +84,46 @@ python /home/hadoop/datax/bin/datax.py /home/hadoop/datax/job/mysql_to_hdfs.json
 
 执行完成后按需清理测试目录，命令为 `hadoop fs -rm -r /tmp/datax_mysql_to_hdfs`。作业文件中的数据库密码不要写入文档或代码仓库。查看和修改作业文件时注意权限控制。
 
+## HDFS 到 MySQL 模板
+
+以下模板从 HDFS 文本文件读取数据并写入 MySQL。提前创建目标 HDFS 文件、MySQL 数据库和目标表，并将占位符替换为实际值。`password` 为必填参数，不能为空。
+
+```json
+{
+  "job": {
+    "setting": { "speed": { "channel": 1 }, "errorLimit": { "record": 0, "percentage": 0.02 } },
+    "content": [{
+      "reader": { "name": "hdfsreader", "parameter": {
+        "defaultFS": "hdfs://Ucluster",
+        "fileType": "text",
+        "path": "/tmp/datax_hdfs_to_mysql/people.txt",
+        "encoding": "UTF-8",
+        "fieldDelimiter": "\t",
+        "column": [{ "index": 0, "type": "long" }, { "index": 1, "type": "string" }]
+      } },
+      "writer": { "name": "mysqlwriter", "parameter": {
+        "username": "<用户名>", "password": "<密码>", "writeMode": "insert",
+        "column": ["id", "name"],
+        "batchSize": 1,
+        "connection": [{
+          "jdbcUrl": "jdbc:mysql://<MySQL主机>:3306/<数据库>?useSSL=false&characterEncoding=UTF-8",
+          "table": ["<表名>"]
+        }]
+      } }
+    }]
+  }
+}
+```
+
+`hdfsreader` 的 `column` 使用 `index` 指定读取 HDFS 文件中的列，`type` 指定数据类型；`mysqlwriter` 的 `column` 列出目标表的写入列，列名需要与目标表一致。保存为例如 `/home/hadoop/datax/job/hdfs_to_mysql.json`，在 `/home/hadoop/conf` 目录执行。
+
+```bash
+cd /home/hadoop/conf
+python /home/hadoop/datax/bin/datax.py /home/hadoop/datax/job/hdfs_to_mysql.json
+```
+
+作业文件包含数据库密码，注意文件权限，不要写入文档或代码仓库。
+
 ## 执行命令与参数
 
 基本运行命令如下。涉及 HDFS 的作业先从 `/home/hadoop/conf` 执行。
@@ -104,6 +144,13 @@ python /home/hadoop/datax/bin/datax.py <作业文件>
 | `-w/--writer` | 使用写入插件模板 |
 
 查看帮助的命令为 `python /home/hadoop/datax/bin/datax.py --help`。
+
+## 性能调优
+
+- `setting.speed.channel` 控制并发通道数，适当增加可以提高吞吐，但会增加源端、目标端和网络压力，先用小任务验证目标端连接数和写入能力。
+- MySQL 读取任务可以配置 `splitPk` 按主键切分数据，使用 `where` 过滤无效数据；写入 HDFS 时控制目录和文件大小，避免生成大量小文件。
+- `errorLimit.record` 和 `errorLimit.percentage` 控制可容忍的错误数，正式任务建议设置为 0，避免数据异常未被发现。
+- 数据量大时同时调整 JVM 堆内存和 `channel`，JVM 参数可以通过 `-j` 或 `conf/core.json` 修改；内存不足时的处理见[DataX 常见问题](/uhadoop/developer/datax/faq)。
 
 ## 相关页面
 

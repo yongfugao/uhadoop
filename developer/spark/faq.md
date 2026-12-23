@@ -62,6 +62,22 @@ su -s /bin/bash hadoop -c 'hdfs dfs -chmod 777 hdfs://Ucluster/var/log/spark'
 
 已配置 HistoryServer 的集群可以直接查看任务日志，访问方式和配置见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。Hue 中 Livy 相关问题见[Hue 常见问题](/uhadoop/developer/hue/faq)。
 
+## Spark 作业失败，如何查看日志
+
+先通过提交命令输出、YARN Web UI 或 `yarn application -list -appStates ALL` 获取 Application ID，再执行以下命令查看 YARN 应用日志。
+
+```bash
+yarn logs -applicationId <appId>
+```
+
+常见问题按日志定位。
+
+- 日志出现 `OutOfMemoryError` 或 `running beyond physical memory limits` 时，提高 Driver 或 Executor 内存，必要时通过 `spark.executor.memoryOverhead` 增加堆外内存，同时检查数据倾斜和单个任务处理的数据量。
+- 日志出现 `No space left on device` 时，检查对应节点本地磁盘和 YARN 临时目录空间。
+- Executor 频繁退出或任务长时间卡住时，检查 YARN 队列资源和节点状态，必要时降低并发或拆分作业。
+
+作业结束后可以在 master2 的 18080 端口 HistoryServer 查看事件日志和 Stage 信息，访问方式见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
+
 ## 相关页面
 
 - [Spark概述](/uhadoop/developer/spark/overview)介绍组件架构、运行方式和集成。

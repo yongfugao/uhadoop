@@ -11,6 +11,7 @@
 - `hadoop fs -ls /` 列出根目录内容。
 - `hadoop fs -ls -R /tmp` 递归列出目录及其子目录内容。
 - `hadoop fs -du -h /tmp` 查看文件或目录占用的 HDFS 空间，`-h` 以易读单位显示。
+- `hadoop fs -count -h /tmp` 查看目录下的目录数、文件数和字节数，加 `-q` 可以同时显示配额使用情况。
 - `hadoop fs -df -h /` 查看文件系统容量、已用空间和剩余空间。
 - `hadoop fs -mkdir -p /tmp/demo` 创建目录。`-p` 会一并创建不存在的父目录，目录已存在时不报错。
 

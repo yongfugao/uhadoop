@@ -23,6 +23,24 @@ NodeManager 管理每个节点可分配给 YARN 的资源，调度器管理单�
 
 UHadoop 集群默认使用 Fair Scheduler，实际调度器和参数值以 `yarn-site.xml` 中的配置为准。调度器说明见[YARN调度器](/uhadoop/developer/yarn/scheduler)。
 
+## 查看节点和队列资源
+
+YARN 命令行以 `hadoop` 用户在 Master 或 Client 节点执行。
+
+```bash
+yarn node -list -all
+yarn node -status <NodeId>
+yarn queue -status default
+```
+
+`yarn node -list -all` 列出所有 NodeManager。`yarn node -status <NodeId>` 输出节点的 `Memory-Capacity`、`CPU-Capacity`、`Memory-Used` 和 `CPU-Used`，`<NodeId>` 使用 `yarn node -list` 输出中的 `Node-Id`。`yarn queue -status default` 查看默认队列状态，其他队列名称以控制台 [Yarn 队列管理](/uhadoop/guide/queue/index) 页面为准。
+
+## 资源规划建议
+
+- 调整 `yarn.nodemanager.resource.memory-mb` 和 `yarn.nodemanager.resource.cpu-vcores` 时，不要超过节点可分配给 YARN 的物理资源，并为操作系统、DataNode 和 NodeManager 预留内存和 CPU。
+- 提交作业前检查目标队列和节点剩余资源，避免单个容器申请量超过 `yarn.scheduler.maximum-allocation-mb` 或队列上限。
+- 资源申请会按规整化因子向上取整，规划时按规整化后的值评估。队列资源在控制台配置，修改影响见[YARN队列管理](/uhadoop/developer/yarn/queues)。
+
 ## 修改资源参数
 
 在控制台修改参数。进入集群管理，打开**服务管理**页面，选择服务后点击**参数配置**，再点击**修改参数**。参数配置支持新增、修改和删除参数。每个参数需要选择使用范围，范围为 `cluster`、`task`、`core` 或 `master`，并选择参数所在配置文件。修改完成后选择立即重启服务或稍后手动重启服务。参数修改需要重启服务后才生效，详细操作见[服务管理](/uhadoop/guide/service/index)。

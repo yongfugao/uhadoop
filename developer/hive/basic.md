@@ -84,6 +84,6 @@ SET hive.execution.engine=tez;
 - [Hive概述](/uhadoop/developer/hive/overview)介绍组件结构和执行引擎。
 - [Hive 高阶使用](/uhadoop/developer/hive/advanced)介绍作业调优、参数配置和服务运维。
 - [Hive 开发指南](/uhadoop/developer/hive/develop)介绍 UDF 和 RegexSerDe 开发。
-- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、数据湖表查询和引擎实践建议。
+- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、表设计、数据湖表查询和引擎实践建议。
 - [Hive 常见问题](/uhadoop/developer/hive/faq)汇总常见问题。
 - [Hive FAQ](/uhadoop/user/hive)提供用户侧问题汇总。

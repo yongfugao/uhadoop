@@ -10,6 +10,9 @@
 | `HdfsWriter-02` 提示目标路径不存在 | HDFS 写入前目标目录必须存在。执行 `hadoop fs -mkdir -p <目录>` 创建目录。 |
 | Python 版本或启动错误 | DataX 使用集群的 `python` 命令运行。执行 `python --version` 检查版本，确认命令指向集群自带的 Python 解释器。 |
 | 内存不足或 OOM | 调整 JVM 堆内存。`conf/core.json` 中的 JVM 参数为 `-Xms1G -Xmx1G`，可以使用 `-j/--jvm` 参数覆盖，或修改 `conf/core.json` 中的参数后重试。同时检查 `channel` 并发设置。 |
+| `DBUtilErrorCode-03` 提示 `password` 不能为空 | `mysqlwriter` 等关系型数据库写入插件要求 `password` 必填。为数据库账号设置密码并填写到作业配置中，不要把密码写入文档或代码仓库。 |
+| MySQL 连接失败或 `Communications link failure` | 检查 `jdbcUrl` 中的主机、端口、数据库名、账号密码和网络连通性，确认目标数据库允许执行节点访问。先用 `mysql` 客户端测试连接。 |
+| HDFS 读取提示路径不存在或 `Permission denied` | 检查 `hdfsreader` 的 `defaultFS` 和 `path`，并确认执行用户对源文件有读取权限；执行 `hadoop fs -ls <path>` 验证。 |
 
 ## 排查入口
 
@@ -25,7 +28,7 @@ HDFS 目录和权限问题见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)�
 
 - 版本、运行环境和插件见[DataX概述](/uhadoop/developer/datax/overview)。
 - 作业结构、验证示例和结果查看见[DataX 基础使用](/uhadoop/developer/datax/basic)。
-- HDFS 写入示例、MySQL 到 HDFS 模板和运行参数见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
+- HDFS 写入、MySQL 到 HDFS、HDFS 到 MySQL 和性能调优见[DataX 高阶使用](/uhadoop/developer/datax/advanced)。
 - Airflow 和 DolphinScheduler 调度 DataX 的方法见[DataX 最佳实践](/uhadoop/developer/datax/best-practices)。
 - Airflow 服务运维见[Airflow 高阶使用](/uhadoop/developer/airflow/advanced)，DolphinScheduler 排查见[DolphinScheduler 常见问题](/uhadoop/developer/dolphinscheduler/faq)。
 - HDFS 命令见[HDFS 基础使用](/uhadoop/developer/hdfs/basic)，YARN 查看见[YARN概述](/uhadoop/developer/yarn/overview)。

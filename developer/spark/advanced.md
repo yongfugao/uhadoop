@@ -35,14 +35,20 @@ Spark 默认配置文件为 `/home/hadoop/spark/conf/spark-defaults.conf`。修�
 | `spark.master` | `yarn` | 默认提交到 YARN |
 | `spark.driver.memory` | `8g` | Driver 内存 |
 | `spark.driver.cores` | `2` | Driver 核数 |
+| `spark.driver.memoryOverhead` | `2g` | Driver 堆外内存 |
 | `spark.executor.memory` | `4g` | 每个 Executor 的内存 |
 | `spark.executor.cores` | `4` | 每个 Executor 的核数 |
 | `spark.dynamicAllocation.minExecutors` | `1` | 动态资源分配的最小 Executor 数 |
 | `spark.dynamicAllocation.maxExecutors` | `200` | 动态资源分配的最大 Executor 数 |
+| `spark.dynamicAllocation.enabled` | 未配置，默认关闭 | 开启后启用动态资源分配 |
 | `spark.shuffle.service.enabled` | `true` | 启用外部 Shuffle 服务 |
 | `spark.shuffle.service.port` | `7337` | 外部 Shuffle 服务端口 |
+| `spark.sql.shuffle.partitions` | `200` | Shuffle 默认分区数 |
+| `spark.sql.adaptive.enabled` | `true` | 开启 Spark SQL 自适应执行 |
+| `spark.sql.adaptive.coalescePartitions.enabled` | `true` | 开启 Shuffle 分区合并 |
+| `spark.sql.adaptive.skewJoin.enabled` | `false` | 倾斜 Join 优化，按需开启 |
 
-`spark-defaults.conf` 中还包含自适应执行相关参数，具体值以文件内容为准。`spark-submit` 传入的 `--driver-memory`、`--executor-memory`、`--executor-cores`、`--num-executors` 等参数覆盖对应默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源，避免申请不到资源或影响其他作业。
+`spark-defaults.conf` 中默认开启 Spark SQL 自适应执行和 Shuffle 分区合并，倾斜 Join 优化默认关闭，可以根据数据量和数据倾斜情况在提交作业时覆盖。`spark-submit` 传入的 `--driver-memory`、`--executor-memory`、`--executor-cores`、`--num-executors` 等参数覆盖对应默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源，避免申请不到资源或影响其他作业。
 
 ## 使用 Spark ThriftServer（可选）
 

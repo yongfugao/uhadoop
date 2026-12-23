@@ -71,6 +71,10 @@ done
 
 脚本会强制结束匹配到的旧进程，配置前确认脚本匹配的进程范围。
 
+## Hue Web UI 无法访问
+
+确认 master1 的 `8888` 端口已开放，访问方式见[服务WebUI接入指南](/uhadoop/developer/webui)。在 master1 上执行 `service hue status` 查看 Hue 服务状态；服务异常时执行 `service hue restart` 并查看 `/var/log/hue` 日志。Hue 的 HTTP 端口在 `/home/hadoop/hue/desktop/conf/hue.ini` 的 `http_port` 配置项中设置，修改配置后需要重启 Hue 服务。
+
 ## 相关页面
 
 - 访问登录、集成组件和账号说明见[Hue 使用说明](/uhadoop/developer/hue/overview)。

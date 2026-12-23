@@ -98,6 +98,6 @@ Hive 元数据存储在 master1 的 MySQL 数据库中。集群开启元数据�
 - [Hive概述](/uhadoop/developer/hive/overview)介绍组件结构和执行引擎。
 - [Hive 基础使用](/uhadoop/developer/hive/basic)介绍连接方式、SQL 操作和执行引擎切换。
 - [Hive 开发指南](/uhadoop/developer/hive/develop)介绍 UDF 和 RegexSerDe 开发。
-- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、数据湖表查询和引擎实践建议。
+- [Hive 最佳实践](/uhadoop/developer/hive/best-practices)介绍 HBase 外部表、表设计、数据湖表查询和引擎实践建议。
 - [Hive 常见问题](/uhadoop/developer/hive/faq)汇总常见问题。
 - [元数据管理](/uhadoop/guide/instance/metadb)和[服务管理](/uhadoop/guide/service/index)提供控制台操作入口。

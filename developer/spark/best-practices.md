@@ -6,9 +6,9 @@
 
 集群默认的 Driver 内存为 `8g`，每个 Executor 内存为 `4g`，每个 Executor 使用 `4` 个核，适合资源充足的正式集群。提交作业时根据数据量和队列资源调整参数，测试任务可以参考[Spark 基础使用](/uhadoop/developer/spark/basic)中的 Pi 示例配置。
 
-集群配置了动态资源分配和外部 Shuffle 服务，动态资源分配的 Executor 数量范围为 1 到 200，Shuffle 服务端口为 `7337`。调整 Executor 资源时同时考虑动态资源分配的最小和最大范围，以及 YARN 队列的可用资源。YARN 资源和队列说明见[YARN资源配置](/uhadoop/developer/yarn/resources)和[YARN队列管理](/uhadoop/developer/yarn/queues)。
+`spark-defaults.conf` 中配置了动态资源分配的最小和最大 Executor 数，范围为 1 到 200，并开启了外部 Shuffle 服务，端口为 `7337`。动态资源分配默认未开启，需要时在提交作业时设置 `spark.dynamicAllocation.enabled=true`。调整 Executor 资源时同时考虑动态资源分配的最小和最大范围，以及 YARN 队列的可用资源。YARN 资源和队列说明见[YARN资源配置](/uhadoop/developer/yarn/resources)和[YARN队列管理](/uhadoop/developer/yarn/queues)。
 
-`spark-defaults.conf` 中还包含自适应执行相关参数，具体值以文件内容为准。`spark-submit` 传入的资源参数会覆盖对应的默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源，避免申请不到资源或影响其他作业。完整默认值见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
+集群默认开启 Spark SQL 自适应执行和 Shuffle 分区合并，Shuffle 默认分区数为 `200`，倾斜 Join 优化默认关闭。数据量较小时可以降低 `spark.sql.shuffle.partitions` 减少任务数量；数据倾斜时可以在提交作业时设置 `spark.sql.adaptive.skewJoin.enabled=true`，并结合业务调整并行度。`spark-submit` 传入的资源参数会覆盖对应的默认值。小规格集群和测试任务需要降低 Driver 和 Executor 资源，避免申请不到资源或影响其他作业。完整默认值见[Spark 高阶使用](/uhadoop/developer/spark/advanced)。
 
 ## 日志与清理
 

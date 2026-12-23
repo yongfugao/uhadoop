@@ -1,6 +1,6 @@
 # Hive 最佳实践
 
-本文介绍 Hive 外部表访问 HBase 的方法，Hive on Spark、Tez 和内存配置的实践建议，以及在 Hive 中查询 Hudi、Paimon 和 Iceberg 表的方式。命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+本文介绍 Hive 外部表访问 HBase 的方法，表设计与存储格式、执行引擎和内存配置的实践建议，以及在 Hive 中查询 Hudi、Paimon 和 Iceberg 表的方式。命令以 `hadoop` 用户在 Master 或 Client 节点执行。
 
 ## 创建 HBase 外部表
 
@@ -46,6 +46,25 @@ SET hive.execution.engine=spark;
 执行 SQL 时如果日志中出现 `running beyond physical memory limits`，通过 `mapreduce.map.memory.mb` 和 `mapreduce.reduce.memory.mb` 调整 Map 或 Reduce 任务内存。参数值不要超过 YARN 可分配的资源。简单 `SELECT` 默认可能不启动 Map 任务，需要强制启动 Map 任务时设置 `hive.fetch.task.conversion=none`。参数配置方法见[Hive 高阶使用](/uhadoop/developer/hive/advanced)。
 
 需要通过 Spark SQL 查询 Hive 表时，使用 `spark-sql` 或 `spark-shell`，见[Spark 开发指南](/uhadoop/developer/spark/develop)。
+
+## 表设计与存储格式
+
+- 创建表时明确列类型和分区字段，按查询过滤条件设计分区，例如按日期 `dt` 分区；避免分区字段过多导致产生大量小目录和小文件。
+- 除特殊场景外优先使用 ORC 或 Parquet 列式存储，查询时只选择需要的列并携带分区过滤条件，避免 `SELECT *` 扫描全部列。
+- 需要按字段关联或去重的场景可以评估分桶，分桶数量结合数据量设置，避免分桶过多。
+- 写入后可以使用 `SHOW PARTITIONS <表名>` 查看分区，使用 `DESCRIBE FORMATTED <表名>` 查看存储格式、位置和表属性。
+- 大量小文件会影响查询性能，可以按[Hive 高阶使用](/uhadoop/developer/hive/advanced)中的合并小文件参数合并，或在写入前控制文件大小。
+
+以下为按日期分区的 ORC 表示例。
+
+```sql
+CREATE TABLE events_orc (
+  id BIGINT,
+  name STRING
+)
+PARTITIONED BY (dt STRING)
+STORED AS ORC;
+```
 
 ## 数据湖表查询
 

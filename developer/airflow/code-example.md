@@ -65,6 +65,38 @@ with DAG(
         extract >> transform
 ```
 
+## 任务重试与超时
+
+通过 `default_args` 配置任务默认重试次数和重试间隔，通过 `execution_timeout` 限制单个任务的最长运行时间。任务运行在 master1 的 LocalExecutor 中，耗时较长的计算任务建议提交到 YARN。
+
+```python
+from datetime import datetime, timedelta
+from airflow import DAG
+from airflow.operators.python import PythonOperator
+
+def process():
+    print("process data")
+
+with DAG(
+    dag_id="retry_example",
+    start_date=datetime(2026, 1, 1),
+    schedule=None,
+    catchup=False,
+    default_args={
+        "owner": "hadoop",
+        "retries": 2,
+        "retry_delay": timedelta(minutes=5),
+    },
+) as dag:
+    task = PythonOperator(
+        task_id="process",
+        python_callable=process,
+        execution_timeout=timedelta(minutes=30),
+    )
+```
+
+重试会重新执行整个任务，任务应保持幂等。DAG 开发建议见[Airflow 最佳实践](/uhadoop/developer/airflow/best-practices)。
+
 ## 使用 BashOperator 调用 DataX
 
 Airflow 可以使用 `BashOperator` 执行 DataX 命令。以下示例先进入 `/home/hadoop/conf`，再执行 DataX 作业。

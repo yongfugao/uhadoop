@@ -37,6 +37,8 @@
 
 数据源中心用于维护 SQL 和 Hive 任务使用的数据库连接。创建 SQL 或 Hive 任务前，先在数据源中心创建对应的数据源。
 
+创建 Hive 数据源时，主机填写 master2 节点地址，端口填写 HiveServer2 的 `10000`，数据库填写 `default`，用户名填写 `hadoop`，密码为空。连接地址和参数说明见[Hive 基础使用](/uhadoop/developer/hive/basic)。创建 MySQL 等其他数据源时，填写目标数据库的连接地址、端口、用户名和密码，并确认 Worker 所在的 Core 节点可以访问目标数据库。
+
 ## 相关页面
 
 - [DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)介绍部署拓扑和访问方式。
