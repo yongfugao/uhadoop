@@ -1,23 +1,10 @@
 # HDFS 最佳实践
 
-本文汇总 HDFS 数据均衡、回收站配置和读写注意事项。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。
+本文汇总 HDFS 回收站配置和读写注意事项。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。
 
 ## 数据均衡
 
-新增或扩容 Core 节点后，可以执行数据均衡。控制台提供**数据均衡**功能，操作说明见[数据均衡](/uhadoop/guide/instance/balance)。
-
-也可以在 Master 节点使用命令启动均衡。例如 `/home/hadoop/sbin/start-balancer.sh -threshold 10` 或 `hdfs balancer -threshold 10` 以阈值 10 启动数据均衡。阈值的含义是 DataNode 磁盘使用率与集群平均使用率的差值，当差值小于阈值时均衡退出。默认值为 10。
-
-数据均衡会占用网络和磁盘资源，可能影响 HDFS 读写和 YARN 任务执行，建议在业务低峰期执行。均衡带宽由 `hdfs-site.xml` 中的 `dfs.balance.bandwidthPerSec` 控制，单位为字节每秒。例如：
-
-```xml
-<property>
-    <name>dfs.balance.bandwidthPerSec</name>
-    <value>10485760</value>
-</property>
-```
-
-`10485760` 字节每秒等于 10 MiB/s。带宽数值设置过大可能影响正常的 HDFS 读写和 YARN 任务执行。通过控制台**服务管理** > **参数配置**修改 `hdfs-site.xml` 中的参数，修改后需要重启 Hadoop 服务才能生效。
+新增或扩容 Core 节点后需要执行数据均衡。控制台数据均衡操作、命令行 Balance 参数和带宽调优见[HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)。数据均衡会占用网络和磁盘资源，建议在业务低峰期执行。
 
 ## 配置回收站
 
@@ -39,8 +26,7 @@ HDFS 默认开启回收站，`fs.trash.interval=7320`，单位为分钟，约 5 
 
 - [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
 - [HDFS 基础使用](/uhadoop/developer/hdfs/basic)介绍常用文件命令和删除命令。
-- [HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)介绍服务重启、状态检查和副本调整。
+- [HDFS 高阶使用](/uhadoop/developer/hdfs/advanced)介绍服务重启、数据均衡、DFSAdmin 命令和副本管理。
 - [HDFS 开发指南](/uhadoop/developer/hdfs/develop)介绍 WebHDFS、HttpFS 和 Java 客户端访问。
 - [HDFS 常见问题](/uhadoop/developer/hdfs/faq)汇总常见问题和排查方法。
-- [数据均衡](/uhadoop/guide/instance/balance)介绍控制台数据均衡操作。
 - [Hadoop FAQ](/uhadoop/user/hadoop)提供用户侧问题汇总。

@@ -1,6 +1,6 @@
 # HDFS 高阶使用
 
-本文介绍 HDFS 服务重启、状态检查、健康检查和副本管理。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。控制台服务管理入口见[服务管理](/uhadoop/guide/service/index)。
+本文介绍 HDFS 服务重启、数据均衡、DFSAdmin 常用命令、NameNode 主备状态、文件系统健康和副本管理。HDFS 命令以 `hadoop` 用户在 Master 或 Client 节点执行。控制台服务管理入口见[服务管理](/uhadoop/guide/service/index)。
 
 ## 重启 HDFS 服务
 
@@ -18,9 +18,68 @@
 
 在对应节点以 root 用户执行 `service <服务名称> restart`。例如重启 NameNode 执行 `service hadoop-hdfs-namenode restart`。重启整个 Hadoop 服务时使用控制台的服务管理页面。
 
-## 查看集群状态与 DataNode 信息
+## 数据均衡（Balance）
 
-执行 `hdfs dfsadmin -report` 查看 HDFS 容量、副本状态和 DataNode 列表。输出中的关键字段如下。
+新增或扩容 Core 节点、DataNode 磁盘使用率不均衡时，可以执行数据均衡。Balancer 会从磁盘使用率高的 DataNode 向磁盘使用率低的 DataNode 迁移数据块，直到满足阈值条件。
+
+### 通过控制台执行
+
+集群管理页面的**数据均衡**功能可以执行均衡，操作说明见[数据均衡](/uhadoop/guide/instance/balance)。控制台提供磁盘使用率和占用带宽两个参数。数据均衡会占用网络和磁盘资源，建议在业务低峰期执行。
+
+### 通过命令行执行
+
+执行以下命令查看 Balancer 参数帮助。
+
+```bash
+hdfs balancer -help
+```
+
+常用参数如下。
+
+| 参数 | 说明 |
+| --- | --- |
+| `-threshold <百分比>` | DataNode 磁盘使用率与集群平均使用率的差值阈值，小于阈值时停止均衡，默认 10 |
+| `-policy` | 均衡策略，可选 `datanode` 或 `blockpool` |
+| `-include`、`-exclude` | 只包含或排除指定 DataNode |
+| `-idleiterations <次数>` | 连续没有数据块可移动的迭代次数达到该值后退出 |
+| `-blockpools <列表>` | 只均衡指定 blockpool |
+
+使用 `/home/hadoop/sbin/start-balancer.sh` 或 `hdfs balancer` 启动均衡。例如以阈值 5 执行：
+
+```bash
+/home/hadoop/sbin/start-balancer.sh -threshold 5
+```
+
+或
+
+```bash
+hdfs balancer -threshold 5
+```
+
+集群达到均衡条件时会输出 `The cluster is balanced. Exiting...`。执行时可使用 `-idleiterations` 控制连续空闲迭代的退出条件。
+
+数据均衡一般包括获取 DataNode 磁盘使用情况、计算待迁移数据块、迁移数据块并更新元数据、循环执行直到满足阈值等步骤。出现集群已平衡、没有可移动的数据块、连续多次迭代未移动数据块、与 NameNode 通信异常或已有其他 Balancer 运行时，Balance 工具会退出。
+
+### 均衡参数调优
+
+均衡带宽和并发度由 `hdfs-site.xml` 中的参数控制。当前集群实际配置如下。
+
+| 参数 | 当前配置值 | 说明 |
+| --- | --- | --- |
+| `dfs.balance.bandwidthPerSec` | `100m` | 均衡带宽，约 100 MiB/s |
+| `dfs.datanode.balance.bandwidthPerSec` | `100m` | DataNode 参与均衡的带宽，约 100 MiB/s |
+| `dfs.datanode.max.transfer.threads` | `8192` | DataNode 间传输数据块的最大线程数 |
+| `dfs.datanode.balance.max.concurrent.moves` | `100` | DataNode 上同时执行均衡移动的最大线程数 |
+
+通过控制台**服务管理** > **参数配置**修改 `hdfs-site.xml` 参数，修改后重启 Hadoop 服务生效。带宽和并发数设置过大时可能影响正常的 HDFS 读写和 YARN 任务执行。
+
+## DFSAdmin 命令
+
+`hdfs dfsadmin` 提供 HDFS 管理命令，部分命令需要超级用户权限。执行 `hdfs dfsadmin -help` 查看全部命令和用法。
+
+### 查看集群状态与 DataNode 信息
+
+执行 `hdfs dfsadmin -report` 查看 HDFS 容量、副本状态和 DataNode 列表。可加 `-live` 或 `-dead` 只查看存活或异常节点。输出中的关键字段如下。
 
 - `Configured Capacity` 和 `Present Capacity` 表示配置容量和当前可用容量。
 - `DFS Remaining` 表示 HDFS 剩余可用空间。
@@ -28,6 +87,18 @@
 - `Live datanodes` 列出已注册的 DataNode 及其容量和负载信息。
 
 如果 `Live datanodes` 数量减少，或者 `Under-replicated blocks`、`Corrupt blocks`、`Missing blocks` 数量增加，检查对应节点的服务和磁盘状态。
+
+### 查看安全模式状态
+
+执行 `hdfs dfsadmin -safemode get` 查看 NameNode 安全模式状态。正常状态下各 NameNode 返回 `Safe mode is OFF`。维护时可以使用 `enter`、`leave`、`wait` 或 `forceExit` 子命令。进入安全模式会限制 HDFS 写入，操作前确认业务影响。
+
+### 查看机架拓扑
+
+执行 `hdfs dfsadmin -printTopology` 查看 DataNode 所在机架和节点列表，可用于确认集群机架拓扑和 DataNode 注册情况。
+
+### 刷新节点
+
+修改 NameNode 的 include 或 exclude 节点配置后，执行 `hdfs dfsadmin -refreshNodes` 使配置生效。节点下线通常通过控制台节点操作完成，执行前确认影响范围。
 
 ## 查看 NameNode 主备状态
 
@@ -57,6 +128,6 @@ uhadoop-******-master2:8020 standby
 - [HDFS概述](/uhadoop/developer/hdfs/overview)介绍集群角色、端口和访问方式。
 - [HDFS 基础使用](/uhadoop/developer/hdfs/basic)介绍常用文件命令和 Web UI 入口。
 - [HDFS 开发指南](/uhadoop/developer/hdfs/develop)介绍 WebHDFS、HttpFS 和 Java 客户端访问。
-- [HDFS 最佳实践](/uhadoop/developer/hdfs/best-practices)介绍数据均衡、回收站和读写注意事项。
+- [HDFS 最佳实践](/uhadoop/developer/hdfs/best-practices)介绍回收站和读写注意事项。
 - [HDFS 常见问题](/uhadoop/developer/hdfs/faq)汇总常见问题。
 - [服务管理](/uhadoop/guide/service/index)提供控制台服务重启和参数配置入口。
