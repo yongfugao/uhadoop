@@ -35,7 +35,15 @@
     * [Hue开发指南](/uhadoop/developer/huedev)
     * [Sqoop开发指南](/uhadoop/developer/sqoopdev)
     * [Sqoop2开发指南](/uhadoop/developer/sqoop2dev)
-    * [Airflow开发指南](/uhadoop/developer/airflowdev)
+    * Airflow
+        * [Airflow概述](/uhadoop/developer/airflow/overview)
+        * [快速开始](/uhadoop/developer/airflow/quick-start)
+        * 基础使用
+            * [代码示例](/uhadoop/developer/airflow/code-example)
+            * [关键配置](/uhadoop/developer/airflow/key-configuration)
+        * [高阶使用](/uhadoop/developer/airflow/advanced)
+        * [最佳实践](/uhadoop/developer/airflow/best-practices)
+        * [常见问题](/uhadoop/developer/airflow/faq)
     * [Oozie开发指南](/uhadoop/developer/ooziedev)
     * [Python开发指南](/uhadoop/developer/pythondev)
     * [Presto开发指南](/uhadoop/developer/prestodev)
