@@ -36,6 +36,13 @@
     * [Hue开发指南](/uhadoop/developer/huedev)
     * [Sqoop开发指南](/uhadoop/developer/sqoopdev)
     * [Sqoop2开发指南](/uhadoop/developer/sqoop2dev)
+    * DolphinScheduler
+        * [DolphinScheduler概述](/uhadoop/developer/dolphinscheduler/overview)
+        * [快速开始](/uhadoop/developer/dolphinscheduler/quick-start)
+        * [集成示例](/uhadoop/developer/dolphinscheduler/integration-example)
+        * [配置指引](/uhadoop/developer/dolphinscheduler/configuration-guide)
+        * [最佳实践](/uhadoop/developer/dolphinscheduler/best-practices)
+        * [常见问题](/uhadoop/developer/dolphinscheduler/faq)
     * [Airflow开发指南](/uhadoop/developer/airflowdev)
     * [Oozie开发指南](/uhadoop/developer/ooziedev)
     * [Python开发指南](/uhadoop/developer/pythondev)
