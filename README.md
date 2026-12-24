@@ -37,6 +37,12 @@
     * [Sqoop开发指南](/uhadoop/developer/sqoopdev)
     * [Sqoop2开发指南](/uhadoop/developer/sqoop2dev)
     * [Airflow开发指南](/uhadoop/developer/airflowdev)
+    * DataX
+        * [DataX概述](/uhadoop/developer/datax/overview)
+        * [基础使用](/uhadoop/developer/datax/basic)
+        * [高阶使用](/uhadoop/developer/datax/advanced)
+        * [最佳实践](/uhadoop/developer/datax/best-practices)
+        * [常见问题](/uhadoop/developer/datax/faq)
     * [Oozie开发指南](/uhadoop/developer/ooziedev)
     * [Python开发指南](/uhadoop/developer/pythondev)
     * [Presto开发指南](/uhadoop/developer/prestodev)
