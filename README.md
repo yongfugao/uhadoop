@@ -33,7 +33,12 @@
     * [Sentry使用指南](/uhadoop/developer/sentrydev)
     * [HBase开发指南](/uhadoop/developer/hbasedev)
     * [Spark开发指南](/uhadoop/developer/sparkdev)
-    * [Hue开发指南](/uhadoop/developer/huedev)
+    * Hue
+        * [使用说明](/uhadoop/developer/hue/overview)
+        * [基础使用](/uhadoop/developer/hue/basic)
+        * [高阶使用](/uhadoop/developer/hue/advanced)
+        * [最佳实践](/uhadoop/developer/hue/best-practices)
+        * [常见问题](/uhadoop/developer/hue/faq)
     * [Sqoop开发指南](/uhadoop/developer/sqoopdev)
     * [Sqoop2开发指南](/uhadoop/developer/sqoop2dev)
     * [Airflow开发指南](/uhadoop/developer/airflowdev)
