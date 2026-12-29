@@ -6,7 +6,7 @@
 
 将复杂流程拆分为多个任务节点，通过连线设置执行依赖，便于定位失败节点和查看任务日志。创建任务前确认集群已安装任务依赖的服务。Hive 任务连接 HiveServer2，Spark 任务使用 `dolphinscheduler_env.sh` 中的 `SPARK_HOME1` 和 `SPARK_HOME2`。配置完成后先上线并手动运行一次，验证任务命令和依赖路径。
 
-当前集群默认未配置 DataX 任务类型需要的 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER`，调用 DataX 时直接使用 Shell 任务。需要 DataX 任务类型时，按[DataX 最佳实践](/uhadoop/developer/datax/best-practices)配置环境变量。
+DolphinScheduler 默认未配置 DataX 任务类型需要的 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER`，调用 DataX 时直接使用 Shell 任务。需要 DataX 任务类型时，按[DataX 最佳实践](/uhadoop/developer/datax/best-practices)配置环境变量。
 
 ## 任务路径与权限
 

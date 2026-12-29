@@ -80,9 +80,9 @@ hdfs balancer -threshold 5
 
 ### 均衡参数调优
 
-均衡带宽和并发度由 `hdfs-site.xml` 中的参数控制。当前集群实际配置如下。
+均衡带宽和并发度由 `hdfs-site.xml` 中的参数控制。常见配置如下，实际值以集群 `hdfs-site.xml` 为准。
 
-| 参数 | 当前配置值 | 说明 |
+| 参数 | 常见配置值 | 说明 |
 | --- | --- | --- |
 | `dfs.balance.bandwidthPerSec` | `100m` | 均衡带宽，约 100 MiB/s |
 | `dfs.datanode.balance.bandwidthPerSec` | `100m` | DataNode 参与均衡的带宽，约 100 MiB/s |

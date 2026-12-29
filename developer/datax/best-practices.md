@@ -51,7 +51,7 @@ airflow dags trigger datax_job
 
 ## 在 DolphinScheduler 中调度 DataX
 
-DolphinScheduler 调度 DataX 有两种方式。当前集群的 `conf/dolphinscheduler_env.sh` 默认没有设置 `DATAX_LAUNCHER`，推荐使用 Shell 任务直接调用 DataX。
+DolphinScheduler 调度 DataX 有两种方式。`conf/dolphinscheduler_env.sh` 默认没有设置 `DATAX_LAUNCHER`，推荐使用 Shell 任务直接调用 DataX。
 
 ### 使用 Shell 任务
 
@@ -65,7 +65,7 @@ cd /home/hadoop/conf && python /home/hadoop/datax/bin/datax.py /path/to/job.json
 
 ### 配置 DataX 任务类型
 
-DolphinScheduler 的 DataX 任务类型需要 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER` 环境变量。当前集群默认未设置这两个变量。需要使用 DataX 任务类型时，编辑 master1 上的 `/home/dolphinscheduler/dolphinscheduler/conf/dolphinscheduler_env.sh`，添加以下环境变量。
+DolphinScheduler 的 DataX 任务类型需要 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER` 环境变量。默认未设置这两个变量。需要使用 DataX 任务类型时，编辑 master1 上的 `/home/dolphinscheduler/dolphinscheduler/conf/dolphinscheduler_env.sh`，添加以下环境变量。
 
 ```bash
 export DATAX_LAUNCHER=/home/hadoop/datax/bin/datax.py

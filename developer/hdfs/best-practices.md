@@ -16,20 +16,20 @@ HDFS 默认开启回收站，`fs.trash.interval=7320`，单位为分钟，约 5 
 
 ## 配置 HDFS 单目录文件数量
 
-`dfs.namenode.fs-limits.max-directory-items` 控制单个目录允许的文件和子目录数量上限，当前集群配置值为 `1048576`。目录内文件数量超过限制时，创建文件会失败。需要调整时在控制台**服务管理** > **参数配置**中修改 `hdfs-site.xml`，修改后重启 Hadoop 服务生效。
+`dfs.namenode.fs-limits.max-directory-items` 控制单个目录允许的文件和子目录数量上限，HDFS 默认值为 `1048576`。目录内文件数量超过限制时，创建文件会失败。需要调整时在控制台**服务管理** > **参数配置**中修改 `hdfs-site.xml`，修改后重启 Hadoop 服务生效。
 
 ## 网络不稳定时降低客户端异常概率
 
 网络波动时，可以适当增加客户端重试次数和连接超时时间。
 
-- `ipc.client.connect.max.retries.on.timeouts` 控制连接超时时的最大重试次数，当前配置值为 `45`。
-- `ipc.client.connect.timeout` 控制客户端连接超时时间，单位为毫秒，当前配置值为 `20000`。
+- `ipc.client.connect.max.retries.on.timeouts` 控制连接超时时的最大重试次数，常用配置值为 `45`。
+- `ipc.client.connect.timeout` 控制客户端连接超时时间，单位为毫秒，常用配置值为 `20000`。
 
 参数通过控制台**服务管理** > **参数配置**修改后重启 Hadoop 服务生效。
 
 ## 配置可容忍的磁盘坏卷
 
-`dfs.datanode.failed.volumes.tolerated` 表示 DataNode 允许的磁盘坏卷数量，当前配置值为 `0`。设置为大于 0 的值后，DataNode 在允许数量的磁盘卷故障时仍可继续服务，超过该数量后停止服务。应结合节点数据盘数量谨慎设置。
+`dfs.datanode.failed.volumes.tolerated` 表示 DataNode 允许的磁盘坏卷数量，默认值为 `0`。设置为大于 0 的值后，DataNode 在允许数量的磁盘卷故障时仍可继续服务，超过该数量后停止服务。应结合节点数据盘数量谨慎设置。
 
 ## 防止目录被误删
 

@@ -8,7 +8,7 @@ Spark HistoryServer 部署在 master2 上，Web 端口为 18080，事件日志�
 
 `spark-defaults.conf` 中与 HistoryServer 相关的配置如下。
 
-| 参数 | 当前配置值 | 说明 |
+| 参数 | 默认值 | 说明 |
 | --- | --- | --- |
 | `spark.eventLog.enabled` | `true` | 开启事件日志 |
 | `spark.eventLog.dir` | `hdfs://Ucluster/var/log/spark` | 事件日志的 HDFS 目录 |
