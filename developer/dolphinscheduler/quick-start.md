@@ -19,8 +19,8 @@
 | Shell | 执行 Shell 命令或脚本，可以调用 DataX 或其他程序。 |
 | SQL | 通过数据源中心中的数据库连接执行 SQL。 |
 | Hive | 提交 Hive SQL，可以使用 HiveServer2 连接或数据源中心中的数据源，连接方式见[Hive 基础使用](/uhadoop/developer/hive/basic)。 |
-| Spark | 使用 `conf/dolphinscheduler_env.sh` 中配置的 `SPARK_HOME1` 和 `SPARK_HOME2`，当前集群均指向 `/home/hadoop/spark`。 |
-| DataX | 需要配置 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER` 环境变量。当前集群默认未配置这两个变量，建议使用 Shell 任务调用 DataX。 |
+| Spark | 使用 `conf/dolphinscheduler_env.sh` 中配置的 `SPARK_HOME1` 和 `SPARK_HOME2`，默认均指向 `/home/hadoop/spark`。 |
+| DataX | 需要配置 `DATAX_LAUNCHER` 和 `PYTHON_LAUNCHER` 环境变量。默认未配置这两个变量，建议使用 Shell 任务调用 DataX。 |
 | Python | 执行 Python 任务，`conf/dolphinscheduler_env.sh` 中的 `PYTHON_HOME` 为 `/usr/bin/python`。 |
 
 配置完成后上线工作流。上线后的工作流会按调度配置运行，也可以手动运行。
