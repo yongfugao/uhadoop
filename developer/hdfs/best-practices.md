@@ -22,8 +22,8 @@ HDFS 默认开启回收站，`fs.trash.interval=7320`，单位为分钟，约 5 
 
 网络波动时，可以适当增加客户端重试次数和连接超时时间。
 
-- `ipc.client.connect.max.retries.on.timeouts` 控制连接超时时的最大重试次数，常用配置值为 `45`。
-- `ipc.client.connect.timeout` 控制客户端连接超时时间，单位为毫秒，常用配置值为 `20000`。
+- `ipc.client.connect.max.retries.on.timeouts` 控制连接超时时的最大重试次数，默认值为 `45`。
+- `ipc.client.connect.timeout` 控制客户端连接超时时间，单位为毫秒，默认值为 `20000`。
 
 参数通过控制台**服务管理** > **参数配置**修改后重启 Hadoop 服务生效。
 

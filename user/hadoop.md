@@ -115,7 +115,7 @@ Scheduler：规整化因子通过参数yarn.scheduler.increment-allocation-mb和
 
 > threshold是判断集群是否平衡的目标参数。默认值为10。表示当集群中所有core节点的可用磁盘容量百分比的差距小于10时，退出数据均衡。
 
-`/home/hadoop/conf/hdfs-site.xml` 中 `dfs.balance.bandwidthPerSec` 和 `dfs.datanode.balance.bandwidthPerSec` 常见配置为 `100m`，约 100 MiB/s。需要在控制台服务管理的参数配置中修改带宽时，修改后重启 Hadoop 服务生效。
+`/home/hadoop/conf/hdfs-site.xml` 中 `dfs.balance.bandwidthPerSec` 和 `dfs.datanode.balance.bandwidthPerSec` 默认值为 `100m`，约 100 MiB/s。需要在控制台服务管理的参数配置中修改带宽时，修改后重启 Hadoop 服务生效。
 
 > 注意：
   该值如果设置过大，可能会影响正常的 hdfs 读写和 yarn 任务执行。
